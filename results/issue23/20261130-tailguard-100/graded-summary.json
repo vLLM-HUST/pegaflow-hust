@@ -1,0 +1,2017 @@
+{
+  "schema": "tailguard.graded-rdma-2p2d-public/v1",
+  "capacity_reference_gbit_s": 9.22,
+  "analysis_plan_sha256": "c230c6d7dbcb8cc00ff1d54c259faacd368236ab12a04c7511c781c5eef4531b",
+  "analysis_rule": "For each D state and metric, require two independent boots with four matched route pairs, same signed paired median and absolute change above each boot's median of the per-route peak-to-peak variation among the zero-background tier controls.",
+  "frozen_rows": [
+    {
+      "route": [
+        "P0",
+        "D0"
+      ],
+      "source_case": "prefix-caching",
+      "input_tokens": 194,
+      "token_ids_sha256": "2f08221fde9d8f6e7a8d83d9d2d6f7c04fd21d9705b76ffb50d671245cf54000"
+    },
+    {
+      "route": [
+        "P0",
+        "D1"
+      ],
+      "source_case": "disaggregated-prefill",
+      "input_tokens": 195,
+      "token_ids_sha256": "b6ec31a10c6acded2b70e751123c20de2a1dcf12d28ce8b6c9d84e7a0723e83b"
+    },
+    {
+      "route": [
+        "P1",
+        "D0"
+      ],
+      "source_case": "v1-processes",
+      "input_tokens": 201,
+      "token_ids_sha256": "3c24d790ddbe9f759e659c84650236642c839bcd224979806d763a66410ff3a7"
+    },
+    {
+      "route": [
+        "P1",
+        "D1"
+      ],
+      "source_case": "serving-metrics",
+      "input_tokens": 194,
+      "token_ids_sha256": "57d3bc0a5c97ed9c22a17092b18adb9852fb920ddf3e57f05e84f652de9d6746"
+    },
+    {
+      "route": "pressure",
+      "source_case": "parallel-serving",
+      "input_tokens": 199,
+      "token_ids_sha256": "2843e700342d72399c06c79ab9412745e6fe262e2532118d6841d1edb830e934"
+    }
+  ],
+  "counts": {
+    "fixed_foreground_slots": 96,
+    "captured_attempts": 97,
+    "all_warmed_exact_and_eligible": 96,
+    "pre_decode_attempts": [
+      {
+        "request_id": "thin-d95680d46786-1-0",
+        "lifecycle": "a",
+        "tier": "high1",
+        "route": [
+          "P0",
+          "D0"
+        ],
+        "cell": 1,
+        "status": "failed"
+      }
+    ],
+    "all_greedy_outputs_match_within_route": true,
+    "working_foreground_payload_bytes": 704643072,
+    "fully_covered_network_windows": 48,
+    "verified_background_bytes": 16270491648,
+    "successful_background_read_cq": 62067
+  },
+  "by_tier": {
+    "high1": {
+      "by_decode": {
+        "0": {
+          "actual_rate_median_gbit_s": 3.2093381727573504,
+          "actual_rate_range_gbit_s": [
+            3.171002736623227,
+            3.216367334179187
+          ],
+          "background_wire_valid_count": 8,
+          "ttft_p50_ms": {
+            "zero": 90.35612345905975,
+            "loaded": 94.524759973865
+          },
+          "generation_gap_request_p50_ms": {
+            "zero": 13.796087470836937,
+            "loaded": 13.803692534565926
+          },
+          "network_delta_ttft_ms": {
+            "A": 2.758921473287046,
+            "B": 3.065360535401851
+          },
+          "network_delta_sse_gap_ms": {
+            "A": -0.028330483473837376,
+            "B": 0.023620494175702333
+          },
+          "network_delta_engine_fetch_ms": {
+            "A": 3.035,
+            "B": 3.2350000000000003
+          }
+        },
+        "1": {
+          "actual_rate_median_gbit_s": 3.206619644495026,
+          "actual_rate_range_gbit_s": [
+            3.1717771278206355,
+            3.2153029751928117
+          ],
+          "background_wire_valid_count": 8,
+          "ttft_p50_ms": {
+            "zero": 118.78338450333104,
+            "loaded": 136.4174250047654
+          },
+          "generation_gap_request_p50_ms": {
+            "zero": 14.050485042389482,
+            "loaded": 14.102934976108372
+          },
+          "network_delta_ttft_ms": {
+            "A": 17.106830433476716,
+            "B": 19.46828846121207
+          },
+          "network_delta_sse_gap_ms": {
+            "A": -0.025630055461078882,
+            "B": 0.07738143904134631
+          },
+          "network_delta_engine_fetch_ms": {
+            "A": 3.0999999999999996,
+            "B": 2.955
+          }
+        }
+      }
+    },
+    "high2": {
+      "by_decode": {
+        "0": {
+          "actual_rate_median_gbit_s": 5.9721980707904425,
+          "actual_rate_range_gbit_s": [
+            5.966983034619509,
+            5.977294381722777
+          ],
+          "background_wire_valid_count": 8,
+          "ttft_p50_ms": {
+            "zero": 89.76576995337382,
+            "loaded": 93.01210852572694
+          },
+          "generation_gap_request_p50_ms": {
+            "zero": 13.784091512206942,
+            "loaded": 13.813242490869015
+          },
+          "network_delta_ttft_ms": {
+            "A": 2.515435451641679,
+            "B": 4.2640825267881155
+          },
+          "network_delta_sse_gap_ms": {
+            "A": -0.02059456892311573,
+            "B": 0.0507900258526206
+          },
+          "network_delta_engine_fetch_ms": {
+            "A": 3.24,
+            "B": 3.335000000000001
+          }
+        },
+        "1": {
+          "actual_rate_median_gbit_s": 5.972467401604047,
+          "actual_rate_range_gbit_s": [
+            5.966599962268898,
+            5.976966413768222
+          ],
+          "background_wire_valid_count": 8,
+          "ttft_p50_ms": {
+            "zero": 116.99406604748219,
+            "loaded": 130.57400548132136
+          },
+          "generation_gap_request_p50_ms": {
+            "zero": 14.068649034015834,
+            "loaded": 14.079544984269887
+          },
+          "network_delta_ttft_ms": {
+            "A": 16.135044919792563,
+            "B": 12.8887880127877
+          },
+          "network_delta_sse_gap_ms": {
+            "A": 0.06802048301324248,
+            "B": 0.0035454286262392998
+          },
+          "network_delta_engine_fetch_ms": {
+            "A": 3.130000000000001,
+            "B": 3.05
+          }
+        }
+      }
+    },
+    "high3": {
+      "by_decode": {
+        "0": {
+          "actual_rate_median_gbit_s": 8.62916836760932,
+          "actual_rate_range_gbit_s": [
+            8.61875546511965,
+            8.638209982209878
+          ],
+          "background_wire_valid_count": 8,
+          "ttft_p50_ms": {
+            "zero": 89.22581048682332,
+            "loaded": 94.63984402827919
+          },
+          "generation_gap_request_p50_ms": {
+            "zero": 13.792726502288133,
+            "loaded": 13.78226699307561
+          },
+          "network_delta_ttft_ms": {
+            "A": 4.434099537320435,
+            "B": 5.525548942387104
+          },
+          "network_delta_sse_gap_ms": {
+            "A": -0.032304495107382536,
+            "B": -0.010469986591488123
+          },
+          "network_delta_engine_fetch_ms": {
+            "A": 3.1999999999999993,
+            "B": 3.385
+          }
+        },
+        "1": {
+          "actual_rate_median_gbit_s": 8.633829404081471,
+          "actual_rate_range_gbit_s": [
+            8.619921147838586,
+            8.64337943143651
+          ],
+          "background_wire_valid_count": 8,
+          "ttft_p50_ms": {
+            "zero": 118.61049197614193,
+            "loaded": 138.45657894853503
+          },
+          "generation_gap_request_p50_ms": {
+            "zero": 14.049939520191401,
+            "loaded": 14.08185448963195
+          },
+          "network_delta_ttft_ms": {
+            "A": 24.680584960151464,
+            "B": 8.395042968913913
+          },
+          "network_delta_sse_gap_ms": {
+            "A": 0.0788344768807292,
+            "B": -0.03173091681674123
+          },
+          "network_delta_engine_fetch_ms": {
+            "A": 3.3049999999999997,
+            "B": 3.0950000000000006
+          }
+        }
+      }
+    }
+  },
+  "observed_no_background_variation_ms": {
+    "A": {
+      "0": {
+        "ttft_ms": 3.180557570885867,
+        "sse_gap_median_ms": 0.05909049650654197
+      },
+      "1": {
+        "ttft_ms": 6.636298552621156,
+        "sse_gap_median_ms": 0.11907651787623763
+      }
+    },
+    "B": {
+      "0": {
+        "ttft_ms": 1.8605044460855424,
+        "sse_gap_median_ms": 0.0444300239905715
+      },
+      "1": {
+        "ttft_ms": 11.586070468183607,
+        "sse_gap_median_ms": 0.10131648741662502
+      }
+    }
+  },
+  "resolved_by_both_independent_runs": {
+    "0": {
+      "ttft_ms": {
+        "high1": {
+          "both_boots_full_route_evidence": true,
+          "resolved_direction": null
+        },
+        "high2": {
+          "both_boots_full_route_evidence": true,
+          "resolved_direction": null
+        },
+        "high3": {
+          "both_boots_full_route_evidence": true,
+          "resolved_direction": "increase"
+        }
+      },
+      "sse_gap_median_ms": {
+        "high1": {
+          "both_boots_full_route_evidence": true,
+          "resolved_direction": null
+        },
+        "high2": {
+          "both_boots_full_route_evidence": true,
+          "resolved_direction": null
+        },
+        "high3": {
+          "both_boots_full_route_evidence": true,
+          "resolved_direction": null
+        }
+      }
+    },
+    "1": {
+      "ttft_ms": {
+        "high1": {
+          "both_boots_full_route_evidence": true,
+          "resolved_direction": "increase"
+        },
+        "high2": {
+          "both_boots_full_route_evidence": true,
+          "resolved_direction": "increase"
+        },
+        "high3": {
+          "both_boots_full_route_evidence": true,
+          "resolved_direction": null
+        }
+      },
+      "sse_gap_median_ms": {
+        "high1": {
+          "both_boots_full_route_evidence": true,
+          "resolved_direction": null
+        },
+        "high2": {
+          "both_boots_full_route_evidence": true,
+          "resolved_direction": null
+        },
+        "high3": {
+          "both_boots_full_route_evidence": true,
+          "resolved_direction": null
+        }
+      }
+    }
+  },
+  "paired_results": [
+    {
+      "boot": "A",
+      "tier": "high1",
+      "by_decode": {
+        "0": {
+          "actual_background_gbit_s": {
+            "min": 3.171002736623227,
+            "p50": 3.2093381727573504,
+            "max": 3.2145975810603042
+          },
+          "dose_in_registered_range_count": 4,
+          "effects": {
+            "ttft_ms": {
+              "n": 4,
+              "paired_p50_ms": 2.758921473287046,
+              "routes": [
+                {
+                  "route": [
+                    "P0",
+                    "D0"
+                  ],
+                  "control_ms": 90.6801309902221,
+                  "background_ms": 97.78503200504929,
+                  "paired_change_ms": 7.104901014827192
+                },
+                {
+                  "route": [
+                    "P0",
+                    "D1"
+                  ],
+                  "control_ms": 93.20707700680941,
+                  "background_ms": 95.74752196203917,
+                  "paired_change_ms": 2.540444955229759
+                },
+                {
+                  "route": [
+                    "P1",
+                    "D0"
+                  ],
+                  "control_ms": 89.02673597913235,
+                  "background_ms": 91.96539397817105,
+                  "paired_change_ms": 2.9386579990386963
+                },
+                {
+                  "route": [
+                    "P1",
+                    "D1"
+                  ],
+                  "control_ms": 91.97365504223853,
+                  "background_ms": 94.55283998977393,
+                  "paired_change_ms": 2.5791849475353956
+                }
+              ]
+            },
+            "sse_gap_median_ms": {
+              "n": 4,
+              "paired_p50_ms": -0.028330483473837376,
+              "routes": [
+                {
+                  "route": [
+                    "P0",
+                    "D0"
+                  ],
+                  "control_ms": 13.726935954764485,
+                  "background_ms": 13.817616971209645,
+                  "paired_change_ms": 0.09068101644515991
+                },
+                {
+                  "route": [
+                    "P0",
+                    "D1"
+                  ],
+                  "control_ms": 13.824057998135686,
+                  "background_ms": 13.696445967070758,
+                  "paired_change_ms": -0.12761203106492758
+                },
+                {
+                  "route": [
+                    "P1",
+                    "D0"
+                  ],
+                  "control_ms": 13.795166974887252,
+                  "background_ms": 13.700215960852802,
+                  "paired_change_ms": -0.09495101403445005
+                },
+                {
+                  "route": [
+                    "P1",
+                    "D1"
+                  ],
+                  "control_ms": 13.769787037745118,
+                  "background_ms": 13.808077084831893,
+                  "paired_change_ms": 0.0382900470867753
+                }
+              ]
+            }
+          },
+          "median_control_variation_ms": {
+            "ttft_ms": 3.180557570885867,
+            "sse_gap_median_ms": 0.05909049650654197
+          }
+        },
+        "1": {
+          "actual_background_gbit_s": {
+            "min": 3.1807679351213354,
+            "p50": 3.2107510081952406,
+            "max": 3.2150228691541565
+          },
+          "dose_in_registered_range_count": 4,
+          "effects": {
+            "ttft_ms": {
+              "n": 4,
+              "paired_p50_ms": 17.106830433476716,
+              "routes": [
+                {
+                  "route": [
+                    "P0",
+                    "D0"
+                  ],
+                  "control_ms": 121.25943601131439,
+                  "background_ms": 141.09062298666686,
+                  "paired_change_ms": 19.831186975352466
+                },
+                {
+                  "route": [
+                    "P0",
+                    "D1"
+                  ],
+                  "control_ms": 121.85054097790271,
+                  "background_ms": 140.53551689721644,
+                  "paired_change_ms": 18.68497591931373
+                },
+                {
+                  "route": [
+                    "P1",
+                    "D0"
+                  ],
+                  "control_ms": 120.85189099889249,
+                  "background_ms": 136.3805759465322,
+                  "paired_change_ms": 15.528684947639704
+                },
+                {
+                  "route": [
+                    "P1",
+                    "D1"
+                  ],
+                  "control_ms": 135.0150729995221,
+                  "background_ms": 129.8835709458217,
+                  "paired_change_ms": -5.1315020537003875
+                }
+              ]
+            },
+            "sse_gap_median_ms": {
+              "n": 4,
+              "paired_p50_ms": -0.025630055461078882,
+              "routes": [
+                {
+                  "route": [
+                    "P0",
+                    "D0"
+                  ],
+                  "control_ms": 14.190340996719897,
+                  "background_ms": 14.157870900817215,
+                  "paired_change_ms": -0.03247009590268135
+                },
+                {
+                  "route": [
+                    "P0",
+                    "D1"
+                  ],
+                  "control_ms": 14.158490928821266,
+                  "background_ms": 14.10104997921735,
+                  "paired_change_ms": -0.057440949603915215
+                },
+                {
+                  "route": [
+                    "P1",
+                    "D0"
+                  ],
+                  "control_ms": 14.050140045583248,
+                  "background_ms": 14.104819972999394,
+                  "paired_change_ms": 0.0546799274161458
+                },
+                {
+                  "route": [
+                    "P1",
+                    "D1"
+                  ],
+                  "control_ms": 14.091740013100207,
+                  "background_ms": 14.07294999808073,
+                  "paired_change_ms": -0.018790015019476414
+                }
+              ]
+            }
+          },
+          "median_control_variation_ms": {
+            "ttft_ms": 6.636298552621156,
+            "sse_gap_median_ms": 0.11907651787623763
+          }
+        }
+      }
+    },
+    {
+      "boot": "A",
+      "tier": "high2",
+      "by_decode": {
+        "0": {
+          "actual_background_gbit_s": {
+            "min": 5.966983034619509,
+            "p50": 5.972625684816318,
+            "max": 5.977294381722777
+          },
+          "dose_in_registered_range_count": 4,
+          "effects": {
+            "ttft_ms": {
+              "n": 4,
+              "paired_p50_ms": 2.515435451641679,
+              "routes": [
+                {
+                  "route": [
+                    "P0",
+                    "D0"
+                  ],
+                  "control_ms": 91.21689503081143,
+                  "background_ms": 94.39268696587533,
+                  "paired_change_ms": 3.1757919350638986
+                },
+                {
+                  "route": [
+                    "P0",
+                    "D1"
+                  ],
+                  "control_ms": 96.12692391965538,
+                  "background_ms": 90.76032100711018,
+                  "paired_change_ms": -5.366602912545204
+                },
+                {
+                  "route": [
+                    "P1",
+                    "D0"
+                  ],
+                  "control_ms": 90.0550929363817,
+                  "background_ms": 96.53159801382571,
+                  "paired_change_ms": 6.476505077444017
+                },
+                {
+                  "route": [
+                    "P1",
+                    "D1"
+                  ],
+                  "control_ms": 91.08893410302699,
+                  "background_ms": 92.94401307124645,
+                  "paired_change_ms": 1.855078968219459
+                }
+              ]
+            },
+            "sse_gap_median_ms": {
+              "n": 4,
+              "paired_p50_ms": -0.02059456892311573,
+              "routes": [
+                {
+                  "route": [
+                    "P0",
+                    "D0"
+                  ],
+                  "control_ms": 13.704326003789902,
+                  "background_ms": 13.81647796370089,
+                  "paired_change_ms": 0.11215195991098881
+                },
+                {
+                  "route": [
+                    "P0",
+                    "D1"
+                  ],
+                  "control_ms": 13.811566983349621,
+                  "background_ms": 13.708446989767253,
+                  "paired_change_ms": -0.1031199935823679
+                },
+                {
+                  "route": [
+                    "P1",
+                    "D0"
+                  ],
+                  "control_ms": 13.775186031125486,
+                  "background_ms": 13.671215972863138,
+                  "paired_change_ms": -0.10397005826234818
+                },
+                {
+                  "route": [
+                    "P1",
+                    "D1"
+                  ],
+                  "control_ms": 13.816517079249024,
+                  "background_ms": 13.87844793498516,
+                  "paired_change_ms": 0.061930855736136436
+                }
+              ]
+            }
+          },
+          "median_control_variation_ms": {
+            "ttft_ms": 3.180557570885867,
+            "sse_gap_median_ms": 0.05909049650654197
+          }
+        },
+        "1": {
+          "actual_background_gbit_s": {
+            "min": 5.966599962268898,
+            "p50": 5.972387200375337,
+            "max": 5.976917390188907
+          },
+          "dose_in_registered_range_count": 4,
+          "effects": {
+            "ttft_ms": {
+              "n": 4,
+              "paired_p50_ms": 16.135044919792563,
+              "routes": [
+                {
+                  "route": [
+                    "P0",
+                    "D0"
+                  ],
+                  "control_ms": 116.51928606443107,
+                  "background_ms": 138.8021670281887,
+                  "paired_change_ms": 22.282880963757634
+                },
+                {
+                  "route": [
+                    "P0",
+                    "D1"
+                  ],
+                  "control_ms": 114.77585893590003,
+                  "background_ms": 140.23097197059542,
+                  "paired_change_ms": 25.455113034695387
+                },
+                {
+                  "route": [
+                    "P1",
+                    "D0"
+                  ],
+                  "control_ms": 117.46884603053331,
+                  "background_ms": 127.4560549063608,
+                  "paired_change_ms": 9.987208875827491
+                },
+                {
+                  "route": [
+                    "P1",
+                    "D1"
+                  ],
+                  "control_ms": 121.38388399034739,
+                  "background_ms": 123.82026901468635,
+                  "paired_change_ms": 2.4363850243389606
+                }
+              ]
+            },
+            "sse_gap_median_ms": {
+              "n": 4,
+              "paired_p50_ms": 0.06802048301324248,
+              "routes": [
+                {
+                  "route": [
+                    "P0",
+                    "D0"
+                  ],
+                  "control_ms": 13.99211899843067,
+                  "background_ms": 14.055798994377255,
+                  "paired_change_ms": 0.06367999594658613
+                },
+                {
+                  "route": [
+                    "P0",
+                    "D1"
+                  ],
+                  "control_ms": 14.065949013456702,
+                  "background_ms": 14.169531059451401,
+                  "paired_change_ms": 0.103582045994699
+                },
+                {
+                  "route": [
+                    "P1",
+                    "D0"
+                  ],
+                  "control_ms": 13.946658000349998,
+                  "background_ms": 14.019018970429897,
+                  "paired_change_ms": 0.07236097007989883
+                },
+                {
+                  "route": [
+                    "P1",
+                    "D1"
+                  ],
+                  "control_ms": 14.07326990738511,
+                  "background_ms": 14.116359991021454,
+                  "paired_change_ms": 0.04309008363634348
+                }
+              ]
+            }
+          },
+          "median_control_variation_ms": {
+            "ttft_ms": 6.636298552621156,
+            "sse_gap_median_ms": 0.11907651787623763
+          }
+        }
+      }
+    },
+    {
+      "boot": "A",
+      "tier": "high3",
+      "by_decode": {
+        "0": {
+          "actual_background_gbit_s": {
+            "min": 8.6247538558209,
+            "p50": 8.62916836760932,
+            "max": 8.633294322931874
+          },
+          "dose_in_registered_range_count": 4,
+          "effects": {
+            "ttft_ms": {
+              "n": 4,
+              "paired_p50_ms": 4.434099537320435,
+              "routes": [
+                {
+                  "route": [
+                    "P0",
+                    "D0"
+                  ],
+                  "control_ms": 94.18550506234169,
+                  "background_ms": 93.02160295192152,
+                  "paired_change_ms": -1.1639021104201674
+                },
+                {
+                  "route": [
+                    "P0",
+                    "D1"
+                  ],
+                  "control_ms": 90.59882897417992,
+                  "background_ms": 92.67839998938143,
+                  "paired_change_ms": 2.079571015201509
+                },
+                {
+                  "route": [
+                    "P1",
+                    "D0"
+                  ],
+                  "control_ms": 90.74974001850933,
+                  "background_ms": 99.53154693357646,
+                  "paired_change_ms": 8.781806915067136
+                },
+                {
+                  "route": [
+                    "P1",
+                    "D1"
+                  ],
+                  "control_ms": 89.1179139725864,
+                  "background_ms": 95.90654203202575,
+                  "paired_change_ms": 6.788628059439361
+                }
+              ]
+            },
+            "sse_gap_median_ms": {
+              "n": 4,
+              "paired_p50_ms": -0.032304495107382536,
+              "routes": [
+                {
+                  "route": [
+                    "P0",
+                    "D0"
+                  ],
+                  "control_ms": 13.772447011433542,
+                  "background_ms": 13.780387002043426,
+                  "paired_change_ms": 0.007939990609884262
+                },
+                {
+                  "route": [
+                    "P0",
+                    "D1"
+                  ],
+                  "control_ms": 13.862307998351753,
+                  "background_ms": 13.789557036943734,
+                  "paired_change_ms": -0.07275096140801907
+                },
+                {
+                  "route": [
+                    "P1",
+                    "D0"
+                  ],
+                  "control_ms": 13.780726003460586,
+                  "background_ms": 13.734676991589367,
+                  "paired_change_ms": -0.04604901187121868
+                },
+                {
+                  "route": [
+                    "P1",
+                    "D1"
+                  ],
+                  "control_ms": 13.83722701575607,
+                  "background_ms": 13.818667037412524,
+                  "paired_change_ms": -0.01855997834354639
+                }
+              ]
+            }
+          },
+          "median_control_variation_ms": {
+            "ttft_ms": 3.180557570885867,
+            "sse_gap_median_ms": 0.05909049650654197
+          }
+        },
+        "1": {
+          "actual_background_gbit_s": {
+            "min": 8.62923325311603,
+            "p50": 8.635829096292484,
+            "max": 8.64337943143651
+          },
+          "dose_in_registered_range_count": 4,
+          "effects": {
+            "ttft_ms": {
+              "n": 4,
+              "paired_p50_ms": 24.680584960151464,
+              "routes": [
+                {
+                  "route": [
+                    "P0",
+                    "D0"
+                  ],
+                  "control_ms": 115.06152094807476,
+                  "background_ms": 143.1427999632433,
+                  "paired_change_ms": 28.081279015168548
+                },
+                {
+                  "route": [
+                    "P0",
+                    "D1"
+                  ],
+                  "control_ms": 115.92850997112691,
+                  "background_ms": 150.97741794306785,
+                  "paired_change_ms": 35.048907971940935
+                },
+                {
+                  "route": [
+                    "P1",
+                    "D0"
+                  ],
+                  "control_ms": 115.39439507760108,
+                  "background_ms": 136.67428598273546,
+                  "paired_change_ms": 21.27989090513438
+                },
+                {
+                  "route": [
+                    "P1",
+                    "D1"
+                  ],
+                  "control_ms": 116.34452396538109,
+                  "background_ms": 129.08175098709762,
+                  "paired_change_ms": 12.737227021716535
+                }
+              ]
+            },
+            "sse_gap_median_ms": {
+              "n": 4,
+              "paired_p50_ms": 0.0788344768807292,
+              "routes": [
+                {
+                  "route": [
+                    "P0",
+                    "D0"
+                  ],
+                  "control_ms": 14.016689034178853,
+                  "background_ms": 14.118380029685795,
+                  "paired_change_ms": 0.10169099550694227
+                },
+                {
+                  "route": [
+                    "P0",
+                    "D1"
+                  ],
+                  "control_ms": 14.02381993830204,
+                  "background_ms": 14.122059918008745,
+                  "paired_change_ms": 0.09823997970670462
+                },
+                {
+                  "route": [
+                    "P1",
+                    "D0"
+                  ],
+                  "control_ms": 14.035069034434855,
+                  "background_ms": 14.063269016332924,
+                  "paired_change_ms": 0.02819998189806938
+                },
+                {
+                  "route": [
+                    "P1",
+                    "D1"
+                  ],
+                  "control_ms": 14.026580029167235,
+                  "background_ms": 14.086009003221989,
+                  "paired_change_ms": 0.05942897405475378
+                }
+              ]
+            }
+          },
+          "median_control_variation_ms": {
+            "ttft_ms": 6.636298552621156,
+            "sse_gap_median_ms": 0.11907651787623763
+          }
+        }
+      }
+    },
+    {
+      "boot": "B",
+      "tier": "high3",
+      "by_decode": {
+        "0": {
+          "actual_background_gbit_s": {
+            "min": 8.61875546511965,
+            "p50": 8.627906431535724,
+            "max": 8.638209982209878
+          },
+          "dose_in_registered_range_count": 4,
+          "effects": {
+            "ttft_ms": {
+              "n": 4,
+              "paired_p50_ms": 5.525548942387104,
+              "routes": [
+                {
+                  "route": [
+                    "P0",
+                    "D0"
+                  ],
+                  "control_ms": 89.14223511237651,
+                  "background_ms": 95.53355700336397,
+                  "paired_change_ms": 6.391321890987456
+                },
+                {
+                  "route": [
+                    "P0",
+                    "D1"
+                  ],
+                  "control_ms": 89.17740499600768,
+                  "background_ms": 92.02683297917247,
+                  "paired_change_ms": 2.8494279831647873
+                },
+                {
+                  "route": [
+                    "P1",
+                    "D0"
+                  ],
+                  "control_ms": 89.27421597763896,
+                  "background_ms": 93.93399197142571,
+                  "paired_change_ms": 4.659775993786752
+                },
+                {
+                  "route": [
+                    "P1",
+                    "D1"
+                  ],
+                  "control_ms": 87.93319307733327,
+                  "background_ms": 95.34569608513266,
+                  "paired_change_ms": 7.412503007799387
+                }
+              ]
+            },
+            "sse_gap_median_ms": {
+              "n": 4,
+              "paired_p50_ms": -0.010469986591488123,
+              "routes": [
+                {
+                  "route": [
+                    "P0",
+                    "D0"
+                  ],
+                  "control_ms": 13.80472700111568,
+                  "background_ms": 13.76860705204308,
+                  "paired_change_ms": -0.03611994907259941
+                },
+                {
+                  "route": [
+                    "P0",
+                    "D1"
+                  ],
+                  "control_ms": 13.824786990880966,
+                  "background_ms": 13.755275984294713,
+                  "paired_change_ms": -0.06951100658625364
+                },
+                {
+                  "route": [
+                    "P1",
+                    "D0"
+                  ],
+                  "control_ms": 13.779285945929587,
+                  "background_ms": 13.83747800718993,
+                  "paired_change_ms": 0.0581920612603426
+                },
+                {
+                  "route": [
+                    "P1",
+                    "D1"
+                  ],
+                  "control_ms": 13.76896700821817,
+                  "background_ms": 13.784146984107792,
+                  "paired_change_ms": 0.015179975889623165
+                }
+              ]
+            }
+          },
+          "median_control_variation_ms": {
+            "ttft_ms": 1.8605044460855424,
+            "sse_gap_median_ms": 0.0444300239905715
+          }
+        },
+        "1": {
+          "actual_background_gbit_s": {
+            "min": 8.619921147838586,
+            "p50": 8.631449130816172,
+            "max": 8.63929264785871
+          },
+          "dose_in_registered_range_count": 4,
+          "effects": {
+            "ttft_ms": {
+              "n": 4,
+              "paired_p50_ms": 8.395042968913913,
+              "routes": [
+                {
+                  "route": [
+                    "P0",
+                    "D0"
+                  ],
+                  "control_ms": 128.65927699021995,
+                  "background_ms": 140.2388719143346,
+                  "paired_change_ms": 11.579594924114645
+                },
+                {
+                  "route": [
+                    "P0",
+                    "D1"
+                  ],
+                  "control_ms": 126.25209300313145,
+                  "background_ms": 128.44684405718,
+                  "paired_change_ms": 2.194751054048538
+                },
+                {
+                  "route": [
+                    "P1",
+                    "D0"
+                  ],
+                  "control_ms": 137.0887999655679,
+                  "background_ms": 143.97869794629514,
+                  "paired_change_ms": 6.889897980727255
+                },
+                {
+                  "route": [
+                    "P1",
+                    "D1"
+                  ],
+                  "control_ms": 120.87645998690277,
+                  "background_ms": 130.77664794400334,
+                  "paired_change_ms": 9.90018795710057
+                }
+              ]
+            },
+            "sse_gap_median_ms": {
+              "n": 4,
+              "paired_p50_ms": -0.03173091681674123,
+              "routes": [
+                {
+                  "route": [
+                    "P0",
+                    "D0"
+                  ],
+                  "control_ms": 14.064810005947948,
+                  "background_ms": 14.069729018956423,
+                  "paired_change_ms": 0.004919013008475304
+                },
+                {
+                  "route": [
+                    "P0",
+                    "D1"
+                  ],
+                  "control_ms": 14.14306100923568,
+                  "background_ms": 14.097229111939669,
+                  "paired_change_ms": -0.04583189729601145
+                },
+                {
+                  "route": [
+                    "P1",
+                    "D0"
+                  ],
+                  "control_ms": 14.138480997644365,
+                  "background_ms": 14.077699976041913,
+                  "paired_change_ms": -0.0607810216024518
+                },
+                {
+                  "route": [
+                    "P1",
+                    "D1"
+                  ],
+                  "control_ms": 14.089909964241087,
+                  "background_ms": 14.072280027903616,
+                  "paired_change_ms": -0.01762993633747101
+                }
+              ]
+            }
+          },
+          "median_control_variation_ms": {
+            "ttft_ms": 11.586070468183607,
+            "sse_gap_median_ms": 0.10131648741662502
+          }
+        }
+      }
+    },
+    {
+      "boot": "B",
+      "tier": "high2",
+      "by_decode": {
+        "0": {
+          "actual_background_gbit_s": {
+            "min": 5.967163546989665,
+            "p50": 5.971550271998275,
+            "max": 5.9772498711003665
+          },
+          "dose_in_registered_range_count": 4,
+          "effects": {
+            "ttft_ms": {
+              "n": 4,
+              "paired_p50_ms": 4.2640825267881155,
+              "routes": [
+                {
+                  "route": [
+                    "P0",
+                    "D0"
+                  ],
+                  "control_ms": 89.47644697036594,
+                  "background_ms": 93.2318550767377,
+                  "paired_change_ms": 3.7554081063717604
+                },
+                {
+                  "route": [
+                    "P0",
+                    "D1"
+                  ],
+                  "control_ms": 87.26438600569963,
+                  "background_ms": 92.0371429529041,
+                  "paired_change_ms": 4.772756947204471
+                },
+                {
+                  "route": [
+                    "P1",
+                    "D0"
+                  ],
+                  "control_ms": 89.15627398528159,
+                  "background_ms": 92.63011999428272,
+                  "paired_change_ms": 3.473846009001136
+                },
+                {
+                  "route": [
+                    "P1",
+                    "D1"
+                  ],
+                  "control_ms": 88.21688499301672,
+                  "background_ms": 93.08020398020744,
+                  "paired_change_ms": 4.863318987190723
+                }
+              ]
+            },
+            "sse_gap_median_ms": {
+              "n": 4,
+              "paired_p50_ms": 0.0507900258526206,
+              "routes": [
+                {
+                  "route": [
+                    "P0",
+                    "D0"
+                  ],
+                  "control_ms": 13.741865986958146,
+                  "background_ms": 13.81000701803714,
+                  "paired_change_ms": 0.06814103107899427
+                },
+                {
+                  "route": [
+                    "P0",
+                    "D1"
+                  ],
+                  "control_ms": 13.792996993288398,
+                  "background_ms": 13.762137037701905,
+                  "paired_change_ms": -0.030859955586493015
+                },
+                {
+                  "route": [
+                    "P1",
+                    "D0"
+                  ],
+                  "control_ms": 13.748646946623921,
+                  "background_ms": 13.816736987791955,
+                  "paired_change_ms": 0.06809004116803408
+                },
+                {
+                  "route": [
+                    "P1",
+                    "D1"
+                  ],
+                  "control_ms": 13.805986964143813,
+                  "background_ms": 13.83947697468102,
+                  "paired_change_ms": 0.03349001053720713
+                }
+              ]
+            }
+          },
+          "median_control_variation_ms": {
+            "ttft_ms": 1.8605044460855424,
+            "sse_gap_median_ms": 0.0444300239905715
+          }
+        },
+        "1": {
+          "actual_background_gbit_s": {
+            "min": 5.966713406435473,
+            "p50": 5.972467401604047,
+            "max": 5.976966413768222
+          },
+          "dose_in_registered_range_count": 4,
+          "effects": {
+            "ttft_ms": {
+              "n": 4,
+              "paired_p50_ms": 12.8887880127877,
+              "routes": [
+                {
+                  "route": [
+                    "P0",
+                    "D0"
+                  ],
+                  "control_ms": 118.14384197350591,
+                  "background_ms": 125.25381299201399,
+                  "paired_change_ms": 7.109971018508077
+                },
+                {
+                  "route": [
+                    "P0",
+                    "D1"
+                  ],
+                  "control_ms": 115.0243510492146,
+                  "background_ms": 133.69195605628192,
+                  "paired_change_ms": 18.667605007067323
+                },
+                {
+                  "route": [
+                    "P1",
+                    "D0"
+                  ],
+                  "control_ms": 122.6627369178459,
+                  "background_ms": 127.40417395252734,
+                  "paired_change_ms": 4.741437034681439
+                },
+                {
+                  "route": [
+                    "P1",
+                    "D1"
+                  ],
+                  "control_ms": 116.17332301102579,
+                  "background_ms": 138.68616602849215,
+                  "paired_change_ms": 22.512843017466366
+                }
+              ]
+            },
+            "sse_gap_median_ms": {
+              "n": 4,
+              "paired_p50_ms": 0.0035454286262392998,
+              "routes": [
+                {
+                  "route": [
+                    "P0",
+                    "D0"
+                  ],
+                  "control_ms": 13.998679001815617,
+                  "background_ms": 14.029068988747895,
+                  "paired_change_ms": 0.03038998693227768
+                },
+                {
+                  "route": [
+                    "P0",
+                    "D1"
+                  ],
+                  "control_ms": 14.104690053500235,
+                  "background_ms": 14.096279977820814,
+                  "paired_change_ms": -0.008410075679421425
+                },
+                {
+                  "route": [
+                    "P1",
+                    "D0"
+                  ],
+                  "control_ms": 14.140799990855157,
+                  "background_ms": 14.072239981032908,
+                  "paired_change_ms": -0.06856000982224941
+                },
+                {
+                  "route": [
+                    "P1",
+                    "D1"
+                  ],
+                  "control_ms": 14.071349054574966,
+                  "background_ms": 14.086849987506866,
+                  "paired_change_ms": 0.015500932931900024
+                }
+              ]
+            }
+          },
+          "median_control_variation_ms": {
+            "ttft_ms": 11.586070468183607,
+            "sse_gap_median_ms": 0.10131648741662502
+          }
+        }
+      }
+    },
+    {
+      "boot": "B",
+      "tier": "high1",
+      "by_decode": {
+        "0": {
+          "actual_background_gbit_s": {
+            "min": 3.206807791296296,
+            "p50": 3.2112727573468245,
+            "max": 3.216367334179187
+          },
+          "dose_in_registered_range_count": 4,
+          "effects": {
+            "ttft_ms": {
+              "n": 4,
+              "paired_p50_ms": 3.065360535401851,
+              "routes": [
+                {
+                  "route": [
+                    "P0",
+                    "D0"
+                  ],
+                  "control_ms": 92.83247299026698,
+                  "background_ms": 94.49667995795608,
+                  "paired_change_ms": 1.664206967689097
+                },
+                {
+                  "route": [
+                    "P0",
+                    "D1"
+                  ],
+                  "control_ms": 89.07974604517221,
+                  "background_ms": 95.11655592359602,
+                  "paired_change_ms": 6.03680987842381
+                },
+                {
+                  "route": [
+                    "P1",
+                    "D0"
+                  ],
+                  "control_ms": 90.0321159278974,
+                  "background_ms": 93.24177796952426,
+                  "paired_change_ms": 3.2096620416268706
+                },
+                {
+                  "route": [
+                    "P1",
+                    "D1"
+                  ],
+                  "control_ms": 89.74118297919631,
+                  "background_ms": 92.66224200837314,
+                  "paired_change_ms": 2.9210590291768312
+                }
+              ]
+            },
+            "sse_gap_median_ms": {
+              "n": 4,
+              "paired_p50_ms": 0.023620494175702333,
+              "routes": [
+                {
+                  "route": [
+                    "P0",
+                    "D0"
+                  ],
+                  "control_ms": 13.797007966786623,
+                  "background_ms": 13.799307984299958,
+                  "paired_change_ms": 0.002300017513334751
+                },
+                {
+                  "route": [
+                    "P0",
+                    "D1"
+                  ],
+                  "control_ms": 13.793296995572746,
+                  "background_ms": 13.838237966410816,
+                  "paired_change_ms": 0.044940970838069916
+                },
+                {
+                  "route": [
+                    "P1",
+                    "D0"
+                  ],
+                  "control_ms": 13.800487038679421,
+                  "background_ms": 13.791778008453548,
+                  "paired_change_ms": -0.008709030225872993
+                },
+                {
+                  "route": [
+                    "P1",
+                    "D1"
+                  ],
+                  "control_ms": 13.801828026771545,
+                  "background_ms": 13.853788026608527,
+                  "paired_change_ms": 0.0519599998369813
+                }
+              ]
+            }
+          },
+          "median_control_variation_ms": {
+            "ttft_ms": 1.8605044460855424,
+            "sse_gap_median_ms": 0.0444300239905715
+          }
+        },
+        "1": {
+          "actual_background_gbit_s": {
+            "min": 3.1717771278206355,
+            "p50": 3.1970104979564686,
+            "max": 3.2153029751928117
+          },
+          "dose_in_registered_range_count": 4,
+          "effects": {
+            "ttft_ms": {
+              "n": 4,
+              "paired_p50_ms": 19.46828846121207,
+              "routes": [
+                {
+                  "route": [
+                    "P0",
+                    "D0"
+                  ],
+                  "control_ms": 116.71487800776958,
+                  "background_ms": 134.8042079480365,
+                  "paired_change_ms": 18.089329940266907
+                },
+                {
+                  "route": [
+                    "P0",
+                    "D1"
+                  ],
+                  "control_ms": 116.0881919786334,
+                  "background_ms": 121.81548797525465,
+                  "paired_change_ms": 5.727295996621251
+                },
+                {
+                  "route": [
+                    "P1",
+                    "D0"
+                  ],
+                  "control_ms": 115.60702708084136,
+                  "background_ms": 136.4542740629986,
+                  "paired_change_ms": 20.84724698215723
+                },
+                {
+                  "route": [
+                    "P1",
+                    "D1"
+                  ],
+                  "control_ms": 115.6025470700115,
+                  "background_ms": 146.66992891579866,
+                  "paired_change_ms": 31.067381845787168
+                }
+              ]
+            },
+            "sse_gap_median_ms": {
+              "n": 4,
+              "paired_p50_ms": 0.07738143904134631,
+              "routes": [
+                {
+                  "route": [
+                    "P0",
+                    "D0"
+                  ],
+                  "control_ms": 13.954408001154661,
+                  "background_ms": 14.106089947745204,
+                  "paired_change_ms": 0.1516819465905428
+                },
+                {
+                  "route": [
+                    "P0",
+                    "D1"
+                  ],
+                  "control_ms": 14.050830039195716,
+                  "background_ms": 14.05271899420768,
+                  "paired_change_ms": 0.0018889550119638443
+                },
+                {
+                  "route": [
+                    "P1",
+                    "D0"
+                  ],
+                  "control_ms": 13.984028017148376,
+                  "background_ms": 14.016408938914537,
+                  "paired_change_ms": 0.03238092176616192
+                },
+                {
+                  "route": [
+                    "P1",
+                    "D1"
+                  ],
+                  "control_ms": 14.008239028044045,
+                  "background_ms": 14.130620984360576,
+                  "paired_change_ms": 0.1223819563165307
+                }
+              ]
+            }
+          },
+          "median_control_variation_ms": {
+            "ttft_ms": 11.586070468183607,
+            "sse_gap_median_ms": 0.10131648741662502
+          }
+        }
+      }
+    }
+  ],
+  "groups": [
+    {
+      "boot": "A",
+      "tier": "high1",
+      "condition_order": [
+        "b0d0",
+        "b1d0",
+        "b1d1",
+        "b0d1"
+      ],
+      "level": {
+        "id": "high1",
+        "target_mbps": 3232,
+        "expected_actual_mbps": [
+          3070.4,
+          3393.6
+        ],
+        "per_route_byte_cap": 1610612736,
+        "per_route_duration_cap_ms": 2500,
+        "read_chunk_bytes": 262144,
+        "queue_depth": 16,
+        "offered_rate_bytes_per_second": 404000000,
+        "qualification_actual_mbps": 3219.883,
+        "nominal_fraction_of_measured_capacity": 0.35,
+        "measured_effective_capacity_mbps": 9221.38
+      },
+      "frozen_workload_sha256": "e69f68bd097f7a528119b8d39020fc99c204d3e1c006a25661720ee7aefb247f",
+      "frozen_rows": [
+        {
+          "route": [
+            "P0",
+            "D0"
+          ],
+          "source_case": "prefix-caching",
+          "input_tokens": 194,
+          "token_ids_sha256": "2f08221fde9d8f6e7a8d83d9d2d6f7c04fd21d9705b76ffb50d671245cf54000"
+        },
+        {
+          "route": [
+            "P0",
+            "D1"
+          ],
+          "source_case": "disaggregated-prefill",
+          "input_tokens": 195,
+          "token_ids_sha256": "b6ec31a10c6acded2b70e751123c20de2a1dcf12d28ce8b6c9d84e7a0723e83b"
+        },
+        {
+          "route": [
+            "P1",
+            "D0"
+          ],
+          "source_case": "v1-processes",
+          "input_tokens": 201,
+          "token_ids_sha256": "3c24d790ddbe9f759e659c84650236642c839bcd224979806d763a66410ff3a7"
+        },
+        {
+          "route": [
+            "P1",
+            "D1"
+          ],
+          "source_case": "serving-metrics",
+          "input_tokens": 194,
+          "token_ids_sha256": "57d3bc0a5c97ed9c22a17092b18adb9852fb920ddf3e57f05e84f652de9d6746"
+        },
+        {
+          "route": "pressure",
+          "source_case": "parallel-serving",
+          "input_tokens": 199,
+          "token_ids_sha256": "2843e700342d72399c06c79ab9412745e6fe262e2532118d6841d1edb830e934"
+        }
+      ],
+      "measurements_sha256": "e3a5c5e19d233dd57df91995e911040ddd56bc848563392827710783e8a43c18",
+      "native_read_sha256": "8277628738b69df1bc7f4cfdc1e4c8fd58fb1c1ebc01618821315d4b0983d125"
+    },
+    {
+      "boot": "A",
+      "tier": "high2",
+      "condition_order": [
+        "b0d0",
+        "b1d0",
+        "b1d1",
+        "b0d1"
+      ],
+      "level": {
+        "id": "high2",
+        "target_mbps": 6000,
+        "expected_actual_mbps": [
+          5700,
+          6300
+        ],
+        "per_route_byte_cap": 1610612736,
+        "per_route_duration_cap_ms": 2500,
+        "read_chunk_bytes": 262144,
+        "queue_depth": 16,
+        "offered_rate_bytes_per_second": 750000000,
+        "qualification_actual_mbps": 5977.875,
+        "nominal_fraction_of_measured_capacity": 0.65,
+        "measured_effective_capacity_mbps": 9221.38
+      },
+      "frozen_workload_sha256": "e69f68bd097f7a528119b8d39020fc99c204d3e1c006a25661720ee7aefb247f",
+      "frozen_rows": [
+        {
+          "route": [
+            "P0",
+            "D0"
+          ],
+          "source_case": "prefix-caching",
+          "input_tokens": 194,
+          "token_ids_sha256": "2f08221fde9d8f6e7a8d83d9d2d6f7c04fd21d9705b76ffb50d671245cf54000"
+        },
+        {
+          "route": [
+            "P0",
+            "D1"
+          ],
+          "source_case": "disaggregated-prefill",
+          "input_tokens": 195,
+          "token_ids_sha256": "b6ec31a10c6acded2b70e751123c20de2a1dcf12d28ce8b6c9d84e7a0723e83b"
+        },
+        {
+          "route": [
+            "P1",
+            "D0"
+          ],
+          "source_case": "v1-processes",
+          "input_tokens": 201,
+          "token_ids_sha256": "3c24d790ddbe9f759e659c84650236642c839bcd224979806d763a66410ff3a7"
+        },
+        {
+          "route": [
+            "P1",
+            "D1"
+          ],
+          "source_case": "serving-metrics",
+          "input_tokens": 194,
+          "token_ids_sha256": "57d3bc0a5c97ed9c22a17092b18adb9852fb920ddf3e57f05e84f652de9d6746"
+        },
+        {
+          "route": "pressure",
+          "source_case": "parallel-serving",
+          "input_tokens": 199,
+          "token_ids_sha256": "2843e700342d72399c06c79ab9412745e6fe262e2532118d6841d1edb830e934"
+        }
+      ],
+      "measurements_sha256": "bdb41293b83ab7d36cc8ec2433096594255d32f1c7f8f10e764552d76d7da18f",
+      "native_read_sha256": "b65719498f1da139111a16f3f4a30165559462bd4edf4246a434205f46a4e232"
+    },
+    {
+      "boot": "A",
+      "tier": "high3",
+      "condition_order": [
+        "b0d0",
+        "b1d0",
+        "b1d1",
+        "b0d1"
+      ],
+      "level": {
+        "id": "high3",
+        "target_mbps": 8304,
+        "expected_actual_mbps": [
+          7888.8,
+          8719.2
+        ],
+        "per_route_byte_cap": 1610612736,
+        "per_route_duration_cap_ms": 2500,
+        "read_chunk_bytes": 262144,
+        "queue_depth": 16,
+        "offered_rate_bytes_per_second": 1094000000,
+        "qualification_actual_mbps": 8702.293,
+        "nominal_fraction_of_measured_capacity": 0.9,
+        "measured_effective_capacity_mbps": 9221.38
+      },
+      "frozen_workload_sha256": "e69f68bd097f7a528119b8d39020fc99c204d3e1c006a25661720ee7aefb247f",
+      "frozen_rows": [
+        {
+          "route": [
+            "P0",
+            "D0"
+          ],
+          "source_case": "prefix-caching",
+          "input_tokens": 194,
+          "token_ids_sha256": "2f08221fde9d8f6e7a8d83d9d2d6f7c04fd21d9705b76ffb50d671245cf54000"
+        },
+        {
+          "route": [
+            "P0",
+            "D1"
+          ],
+          "source_case": "disaggregated-prefill",
+          "input_tokens": 195,
+          "token_ids_sha256": "b6ec31a10c6acded2b70e751123c20de2a1dcf12d28ce8b6c9d84e7a0723e83b"
+        },
+        {
+          "route": [
+            "P1",
+            "D0"
+          ],
+          "source_case": "v1-processes",
+          "input_tokens": 201,
+          "token_ids_sha256": "3c24d790ddbe9f759e659c84650236642c839bcd224979806d763a66410ff3a7"
+        },
+        {
+          "route": [
+            "P1",
+            "D1"
+          ],
+          "source_case": "serving-metrics",
+          "input_tokens": 194,
+          "token_ids_sha256": "57d3bc0a5c97ed9c22a17092b18adb9852fb920ddf3e57f05e84f652de9d6746"
+        },
+        {
+          "route": "pressure",
+          "source_case": "parallel-serving",
+          "input_tokens": 199,
+          "token_ids_sha256": "2843e700342d72399c06c79ab9412745e6fe262e2532118d6841d1edb830e934"
+        }
+      ],
+      "measurements_sha256": "6794c1a912c50579ddf1cb64894c76a4bf92c54563956599b318470561846788",
+      "native_read_sha256": "db011c05c52480616dc3172c965b139d0fcd67e2b9f256085b665a232e1a792f"
+    },
+    {
+      "boot": "B",
+      "tier": "high3",
+      "condition_order": [
+        "b0d1",
+        "b1d1",
+        "b1d0",
+        "b0d0"
+      ],
+      "level": {
+        "id": "high3",
+        "target_mbps": 8304,
+        "expected_actual_mbps": [
+          7888.8,
+          8719.2
+        ],
+        "per_route_byte_cap": 1610612736,
+        "per_route_duration_cap_ms": 2500,
+        "read_chunk_bytes": 262144,
+        "queue_depth": 16,
+        "offered_rate_bytes_per_second": 1094000000,
+        "qualification_actual_mbps": 8702.293,
+        "nominal_fraction_of_measured_capacity": 0.9,
+        "measured_effective_capacity_mbps": 9221.38
+      },
+      "frozen_workload_sha256": "e69f68bd097f7a528119b8d39020fc99c204d3e1c006a25661720ee7aefb247f",
+      "frozen_rows": [
+        {
+          "route": [
+            "P0",
+            "D0"
+          ],
+          "source_case": "prefix-caching",
+          "input_tokens": 194,
+          "token_ids_sha256": "2f08221fde9d8f6e7a8d83d9d2d6f7c04fd21d9705b76ffb50d671245cf54000"
+        },
+        {
+          "route": [
+            "P0",
+            "D1"
+          ],
+          "source_case": "disaggregated-prefill",
+          "input_tokens": 195,
+          "token_ids_sha256": "b6ec31a10c6acded2b70e751123c20de2a1dcf12d28ce8b6c9d84e7a0723e83b"
+        },
+        {
+          "route": [
+            "P1",
+            "D0"
+          ],
+          "source_case": "v1-processes",
+          "input_tokens": 201,
+          "token_ids_sha256": "3c24d790ddbe9f759e659c84650236642c839bcd224979806d763a66410ff3a7"
+        },
+        {
+          "route": [
+            "P1",
+            "D1"
+          ],
+          "source_case": "serving-metrics",
+          "input_tokens": 194,
+          "token_ids_sha256": "57d3bc0a5c97ed9c22a17092b18adb9852fb920ddf3e57f05e84f652de9d6746"
+        },
+        {
+          "route": "pressure",
+          "source_case": "parallel-serving",
+          "input_tokens": 199,
+          "token_ids_sha256": "2843e700342d72399c06c79ab9412745e6fe262e2532118d6841d1edb830e934"
+        }
+      ],
+      "measurements_sha256": "821853dacfcb311c8e724f1f966a4fe1f58cc2d3d5b6b7d697c3f18e46c71530",
+      "native_read_sha256": "6ce4802f2918e14d0dc3b6dd4173f72b1a0c49e7e7370846bac884efb7a25f78"
+    },
+    {
+      "boot": "B",
+      "tier": "high2",
+      "condition_order": [
+        "b0d1",
+        "b1d1",
+        "b1d0",
+        "b0d0"
+      ],
+      "level": {
+        "id": "high2",
+        "target_mbps": 6000,
+        "expected_actual_mbps": [
+          5700,
+          6300
+        ],
+        "per_route_byte_cap": 1610612736,
+        "per_route_duration_cap_ms": 2500,
+        "read_chunk_bytes": 262144,
+        "queue_depth": 16,
+        "offered_rate_bytes_per_second": 750000000,
+        "qualification_actual_mbps": 5977.875,
+        "nominal_fraction_of_measured_capacity": 0.65,
+        "measured_effective_capacity_mbps": 9221.38
+      },
+      "frozen_workload_sha256": "e69f68bd097f7a528119b8d39020fc99c204d3e1c006a25661720ee7aefb247f",
+      "frozen_rows": [
+        {
+          "route": [
+            "P0",
+            "D0"
+          ],
+          "source_case": "prefix-caching",
+          "input_tokens": 194,
+          "token_ids_sha256": "2f08221fde9d8f6e7a8d83d9d2d6f7c04fd21d9705b76ffb50d671245cf54000"
+        },
+        {
+          "route": [
+            "P0",
+            "D1"
+          ],
+          "source_case": "disaggregated-prefill",
+          "input_tokens": 195,
+          "token_ids_sha256": "b6ec31a10c6acded2b70e751123c20de2a1dcf12d28ce8b6c9d84e7a0723e83b"
+        },
+        {
+          "route": [
+            "P1",
+            "D0"
+          ],
+          "source_case": "v1-processes",
+          "input_tokens": 201,
+          "token_ids_sha256": "3c24d790ddbe9f759e659c84650236642c839bcd224979806d763a66410ff3a7"
+        },
+        {
+          "route": [
+            "P1",
+            "D1"
+          ],
+          "source_case": "serving-metrics",
+          "input_tokens": 194,
+          "token_ids_sha256": "57d3bc0a5c97ed9c22a17092b18adb9852fb920ddf3e57f05e84f652de9d6746"
+        },
+        {
+          "route": "pressure",
+          "source_case": "parallel-serving",
+          "input_tokens": 199,
+          "token_ids_sha256": "2843e700342d72399c06c79ab9412745e6fe262e2532118d6841d1edb830e934"
+        }
+      ],
+      "measurements_sha256": "d4d8110e4f100ce6b3a35724aaf4a7ddeed7a68a654a9d8fd18c0c78a720cfda",
+      "native_read_sha256": "e5724d6b47693a1e5726f0eb8d4a30253a57f4228a70283131ddd4154cc6d694"
+    },
+    {
+      "boot": "B",
+      "tier": "high1",
+      "condition_order": [
+        "b0d1",
+        "b1d1",
+        "b1d0",
+        "b0d0"
+      ],
+      "level": {
+        "id": "high1",
+        "target_mbps": 3232,
+        "expected_actual_mbps": [
+          3070.4,
+          3393.6
+        ],
+        "per_route_byte_cap": 1610612736,
+        "per_route_duration_cap_ms": 2500,
+        "read_chunk_bytes": 262144,
+        "queue_depth": 16,
+        "offered_rate_bytes_per_second": 404000000,
+        "qualification_actual_mbps": 3219.883,
+        "nominal_fraction_of_measured_capacity": 0.35,
+        "measured_effective_capacity_mbps": 9221.38
+      },
+      "frozen_workload_sha256": "e69f68bd097f7a528119b8d39020fc99c204d3e1c006a25661720ee7aefb247f",
+      "frozen_rows": [
+        {
+          "route": [
+            "P0",
+            "D0"
+          ],
+          "source_case": "prefix-caching",
+          "input_tokens": 194,
+          "token_ids_sha256": "2f08221fde9d8f6e7a8d83d9d2d6f7c04fd21d9705b76ffb50d671245cf54000"
+        },
+        {
+          "route": [
+            "P0",
+            "D1"
+          ],
+          "source_case": "disaggregated-prefill",
+          "input_tokens": 195,
+          "token_ids_sha256": "b6ec31a10c6acded2b70e751123c20de2a1dcf12d28ce8b6c9d84e7a0723e83b"
+        },
+        {
+          "route": [
+            "P1",
+            "D0"
+          ],
+          "source_case": "v1-processes",
+          "input_tokens": 201,
+          "token_ids_sha256": "3c24d790ddbe9f759e659c84650236642c839bcd224979806d763a66410ff3a7"
+        },
+        {
+          "route": [
+            "P1",
+            "D1"
+          ],
+          "source_case": "serving-metrics",
+          "input_tokens": 194,
+          "token_ids_sha256": "57d3bc0a5c97ed9c22a17092b18adb9852fb920ddf3e57f05e84f652de9d6746"
+        },
+        {
+          "route": "pressure",
+          "source_case": "parallel-serving",
+          "input_tokens": 199,
+          "token_ids_sha256": "2843e700342d72399c06c79ab9412745e6fe262e2532118d6841d1edb830e934"
+        }
+      ],
+      "measurements_sha256": "1fd8b7607982848fcc4b01a9f679cf1a6950dfe8f992fadcb6bdbd797820b4bd",
+      "native_read_sha256": "c7a9408b6633818d1e56d4273f6bb1dbf38c9b508fa681df4eb854f73654a70d"
+    }
+  ],
+  "public_foreground_sha256": "38f6b35856573380ac61a8302efaa3a2400ac73273b909afc3f331164bb5db8a",
+  "public_background_sha256": "3c1bd441d8464a5820b8ff89e62f3b53901f4a6ab63e898a8265c6e3eebd4306",
+  "peer_control_cleanup": {
+    "peer_ipv4_exact_only": true,
+    "protocol": "TCP",
+    "peer_only_rule_count": 6,
+    "runtime_only": true,
+    "effective_at": "2026-11-30T14:52:08+08:00",
+    "verified_removed_at": "2026-11-30T15:17:41+08:00",
+    "independent_resources_rechecked_at": "2026-11-30T15:18:04+08:00",
+    "remaining_experiment_listeners": 0,
+    "remaining_experiment_service_or_background_workers": 0,
+    "remaining_experiment_mounts": 0,
+    "npu_idle_and_lease_reacquirable_count": 4,
+    "raw_record_sha256": "d04dce5cd3d16a49e6793f0499e6a939ef91aba48acd1099b3aa3d66e511e122"
+  },
+  "background_cq_archive": {
+    "zip_sha256": "1a2b56311a7c3aac6413f74b25c2d3cb211a6c894ec94d4da35eaf6e62137fab",
+    "independent_summary_sha256": "d588327a1ec4876c6d248ae89e1608919ed38754d661c3d5d77ed92e5e2ab059",
+    "duration_source": "D host numeric timeline; max checkpoint gap 21.091 ms",
+    "valid_full_window_and_registered_rate_count": 48,
+    "service_total_bytes": 16270491648,
+    "calibration_total_bytes": 5965545472
+  }
+}

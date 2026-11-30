@@ -1,0 +1,101 @@
+{
+  "schema": "pegaflow-high-pressure-reproducibility-v1",
+  "date_utc": "2026-11-30",
+  "source": {
+    "repository": "vLLM-HUST/pegaflow-hust",
+    "pegaflow_base_commit": "2e4cd2e9a244f7aefd732a442f9662a2acc88049",
+    "vllm_commit": "0fc695fc6d1d82e9a5ac6835ac8e1c83703665",
+    "vllm_ascend_commit": "5cb98caaadeff42b5b62b996e34bb2aaa29d20fd",
+    "launcher": "scripts/issue23/rate_deployment.py"
+  },
+  "runtime": {
+    "accelerator": "Ascend 910B2",
+    "scope": "two hosts, four independent TP1 PegaFlow engines and four TP1/PP1 vLLM model processes",
+    "vllm": "0.23.0+empty",
+    "vllm_ascend": "0.23.0",
+    "cann": "9.1.0",
+    "atb_torch_cxx_abi": 1,
+    "connector": "PegaKVConnector",
+    "backend": "ascend_direct",
+    "host_verbs": "35.1-2",
+    "roce_device": "HNS",
+    "roce_gid_index": 3,
+    "elf_sha256": "94ec3f12d0e808f464f0e6aaca7fc85abc8181094f5bb9842c5ef1151e38c4eb",
+    "meta_elf_sha256": "a7a9e9ac0c3d28ba3d8b4829353a4533e009377cb958ef46715b0d73d05c5f57",
+    "native_extension_sha256": "a8d0638013bc6ac4c3af20069d6b4128e4e0672725eae7d31d7756aae446e9ad",
+    "image_sha256": "6c183dfa86cf13ea5fa54ac8f0bcf7316c5b91e7f9774c26dc282dfd94da8ef9"
+  },
+  "model": {
+    "name": "Qwen2.5-7B-Instruct",
+    "dtype": "bfloat16",
+    "actual_checkpoint_source_revision": "077a6aff06a7d75066ecc3abe12ce0d673873603",
+    "namespace_revision_label": "a09a35458c702b33eeacc393d103063234e8bc28",
+    "weights_manifest_sha256": "7d4b6c4eccbd897aaad57f347b0347e0dfb3ee3442b59623b91a581e9f98bd58",
+    "tokenizer_sha256": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+    "shards": [
+      {
+        "file": "model-00001-of-00004.safetensors",
+        "bytes": 3945441440,
+        "sha256": "a1333e6293854747c481288ea83b348226af178dd565c49b6f9495ba1966aba7"
+      },
+      {
+        "file": "model-00002-of-00004.safetensors",
+        "bytes": 3864726352,
+        "sha256": "f5d25a2772cb825164a2a2c0fb6d51a87e282abf21e4dd75bc5cfb3cd0ea6185"
+      },
+      {
+        "file": "model-00003-of-00004.safetensors",
+        "bytes": 3864726424,
+        "sha256": "8efdec4c1bc12317ae1a38dc42b595ce777738a64deea3fcb8a0a91381bcdfd5"
+      },
+      {
+        "file": "model-00004-of-00004.safetensors",
+        "bytes": 3556377672,
+        "sha256": "1a72d403cdf0c1ec3cb7f289f17b394a01e64394c2e9b3c0f94dbce3faf879bd"
+      }
+    ]
+  },
+  "service": {
+    "producer_host_pool_gib": 8,
+    "decoder_host_pool_gib": 16,
+    "accelerator_kv_cache_gib_per_replica": 16,
+    "kv_block_tokens": 128,
+    "expected_rdma_payload_bytes": 7340032,
+    "prefix_caching_hash": "sha256",
+    "python_hash_seed": 17,
+    "random_seed": 17,
+    "temperature": 0,
+    "generation_tokens": 16,
+    "producer_tokens": 1,
+    "pressure_tokens": 224,
+    "observer": "D only, no frozen plan; native available prefix passes through; P publishes normally"
+  },
+  "design": {
+    "frozen_qwen_inputs_sha256": "e69f68bd097f7a528119b8d39020fc99c204d3e1c006a25661720ee7aefb247f",
+    "calibration_receipt_sha256": "c35d0fd8bfbf81960e2e0beda9b0da21fbb86e7f54fe255bac14274edeaf1914",
+    "measured_effective_capacity_mbps": 9221.38,
+    "target_mbps": [
+      3232,
+      6000,
+      8304
+    ],
+    "offered_bytes_per_second": [
+      404000000,
+      750000000,
+      1094000000
+    ],
+    "maximum_background_bytes_per_route": 1610612736,
+    "maximum_background_ms": 2500,
+    "read_chunk_bytes": 262144,
+    "queue_depth": 16,
+    "logical_routes": [
+      "P0-D0",
+      "P0-D1",
+      "P1-D0",
+      "P1-D1"
+    ],
+    "offered_requests_per_lifecycle": 48,
+    "control_design": "two directly measured zero-background conditions within every tier",
+    "published_sanitized_calibration_sha256": "74d252880c7c786e57c248e82eb6df49f7616612f7dbcdef26eef20297b48e51"
+  }
+}
