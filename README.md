@@ -9,7 +9,9 @@ vLLM plugin. The `pegaflow-llm-npu` wheel owns both its vLLM general-plugin
 entry point and its static ECPA Bundle descriptor. The optional
 `extension-provider/` package supplies read-only `check`, `plan`, and `render`
 operations. Both wheels are required for ECPA management; service lifecycle
-and stored data remain controlled by the external operator.
+and stored data remain controlled by the external operator. Follow the
+[Extension Manager setup and launch walkthrough](extension-provider/README.md)
+for the ECPA 0.3 manifest and paired wheels.
 
 <div align="center">
   <img src="./assets/logo.png" width="200" />
