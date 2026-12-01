@@ -1,5 +1,6 @@
 """Exercise the installed PegaFlow wheels with the active ECPA Manager."""
 
+import argparse
 import json
 import os
 import subprocess
@@ -22,7 +23,7 @@ class HealthEndpoint(BaseHTTPRequestHandler):
         pass
 
 
-def check_install(root, port):
+def check_install(root, port, *, with_vllm):
     cli = Path(sys.executable).with_name(
         "vllm-hust-ext.exe" if os.name == "nt" else "vllm-hust-ext"
     )
@@ -41,7 +42,7 @@ def check_install(root, port):
             cwd=root,
             capture_output=True,
             text=True,
-            timeout=40,
+            timeout=120,
             check=False,
         )
         if check and result.returncode:
@@ -120,10 +121,29 @@ def check_install(root, port):
     run("run", "--", *child)
     plugins, argv = json.loads(child_output.read_text())
     assert plugins == "ascend,pegaflow" and argv == args
+    host_result = root / "host.json"
+    host_probe = [
+        sys.executable,
+        str(Path(__file__).with_name("check_ecpa_host.py")),
+        str(host_result),
+    ]
+    observations = {}
+    if with_vllm:
+        run("run", "--", *host_probe)
+        observations["enabled_vllm"] = json.loads(host_result.read_text())
+        assert (
+            observations["enabled_vllm"]["resolved"]
+            == "pegaflow.connector.PegaKVConnector"
+        )
+        host_result.unlink()
     run("extension", "disable", EXTENSION)
     assert json.loads(run("run", "--dry-run", "--", *host).stdout)["command"] == host
     run("run", "--", *child)
     assert json.loads(child_output.read_text()) == ["ascend", []]
+    if with_vllm:
+        run("run", "--", *host_probe)
+        observations["disabled_vllm"] = json.loads(host_result.read_text())
+        assert observations["disabled_vllm"]["resolved"] is None
     run("extension", "forget", EXTENSION)
     print(
         json.dumps(
@@ -139,6 +159,7 @@ def check_install(root, port):
                 "enabled_child_connector": connector["kv_connector"],
                 "disabled_child_plugins": "ascend",
                 "disabled_child_extra_args": [],
+                **observations,
             },
             indent=2,
         )
@@ -146,6 +167,13 @@ def check_install(root, port):
 
 
 if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--with-vllm",
+        action="store_true",
+        help="also test the installed vLLM loader and connector factory in enabled and disabled host processes",
+    )
+    options = parser.parse_args()
     with (
         tempfile.TemporaryDirectory() as state,
         ThreadingHTTPServer(("127.0.0.1", 0), HealthEndpoint) as server,
@@ -153,7 +181,7 @@ if __name__ == "__main__":
         thread = Thread(target=server.serve_forever, daemon=True)
         thread.start()
         try:
-            check_install(Path(state), server.server_port)
+            check_install(Path(state), server.server_port, with_vllm=options.with_vllm)
         finally:
             server.shutdown()
             thread.join()

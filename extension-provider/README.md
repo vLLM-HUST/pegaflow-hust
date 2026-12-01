@@ -49,3 +49,5 @@ Look for `healthy` in `check` and `PegaKVConnector` in the preview. A failed req
 ## Reproduce the install check
 
 In a fresh environment with only the two PegaFlow wheels and the selected Manager installed, run `python -I scripts/check_ecpa_install.py` from the repository root. The check uses a local HTTP fixture and captures arguments in a supervised child process. It verifies discovery, health gating, delivery of the connector configuration, and disable on the next launch. Device and model execution require the target vLLM/Ascend environment.
+
+In the target vLLM-HUST environment, pass `--with-vllm` to the same command to load the real general plugin and resolve its connector with `KVConnectorFactory`. The check starts a fresh host process after disable and verifies that the connector is no longer registered. This exercises class loading without starting a model.
