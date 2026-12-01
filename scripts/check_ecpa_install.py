@@ -3,6 +3,7 @@
 import argparse
 import json
 import os
+import socket
 import subprocess
 import sys
 import tempfile
@@ -27,18 +28,16 @@ def check_install(root, port, *, with_vllm):
     cli = Path(sys.executable).with_name(
         "vllm-hust-ext.exe" if os.name == "nt" else "vllm-hust-ext"
     )
-    env = os.environ | {
-        "VLLM_HUST_EXT_CONFIG": str(root / "state.json"),
-        "VLLM_PLUGINS": "ascend",
-    }
+    env = os.environ | {"VLLM_HUST_EXT_CONFIG": str(root / "state.json")}
+    env.pop("VLLM_PLUGINS", None)
     profile = root / "profile.json"
     child_output = root / "child.json"
     host = ["vllm", "serve", "example-model"]
 
-    def run(*args, check=True):
+    def run(*args, check=True, plugins="ascend"):
         result = subprocess.run(
             [str(cli), *args],
-            env=env,
+            env=env if plugins is None else env | {"VLLM_PLUGINS": plugins},
             cwd=root,
             capture_output=True,
             text=True,
@@ -49,12 +48,12 @@ def check_install(root, port, *, with_vllm):
             raise RuntimeError(f"{args}: {result.stderr or result.stdout}")
         return result
 
-    def configure(path):
+    def configure(path, health_port=port):
         profile.write_text(
             json.dumps(
                 {
                     "grpc_endpoint": "http://127.0.0.1:50055",
-                    "health_url": f"http://127.0.0.1:{port}/{path}",
+                    "health_url": f"http://127.0.0.1:{health_port}/{path}",
                     "kv_role": "kv_both",
                 }
             )
@@ -66,7 +65,13 @@ def check_install(root, port, *, with_vllm):
         "pegaflow/ecpa_bundle/vllm-hust-extension-v0.3.json"
     )
     assert json.loads(descriptor.read_text())["schema_version"] == "0.3"
-    [bundle] = json.loads(run("extension", "list", "--json").stdout)
+    bundles = json.loads(run("extension", "list", "--json").stdout)
+    [bundle] = [
+        item
+        for item in bundles
+        if item["distribution"] in {"pegaflow-llm-npu", "vllm-hust-pegaflow-provider"}
+        or item["bundle_id"] == EXTENSION
+    ]
     assert (
         bundle["bundle_id"],
         bundle["distribution"],
@@ -76,8 +81,6 @@ def check_install(root, port, *, with_vllm):
     run("extension", "validate", EXTENSION)
     off = json.loads(run("run", "--dry-run", "--", *host).stdout)
     assert off["command"] == host
-    configure("unavailable")
-    run("extension", "enable", EXTENSION)
     child = [
         sys.executable,
         "-I",
@@ -88,11 +91,25 @@ def check_install(root, port, *, with_vllm):
         ),
         str(child_output),
     ]
+
+    def assert_launch_refused():
+        refused = run("run", "--", *child, check=False)
+        assert refused.returncode == 2 and "health is not verified" in refused.stderr
+        assert not child_output.exists()
+
+    with socket.socket() as closed_port:
+        closed_port.bind(("127.0.0.1", 0))
+        configure("health", closed_port.getsockname()[1])
+        run("extension", "enable", EXTENSION)
+        states = set(json.loads(run("extension", "check", EXTENSION).stdout)["states"])
+        assert {"compatible", "configured", "degraded"} <= states
+        assert states.isdisjoint({"reachable", "healthy"})
+        assert_launch_refused()
+
+    configure("unavailable")
     unhealthy = json.loads(run("extension", "check", EXTENSION).stdout)["states"]
-    assert "degraded" in unhealthy and "healthy" not in unhealthy
-    refused = run("run", "--", *child, check=False)
-    assert refused.returncode == 2 and "health is not verified" in refused.stderr
-    assert not child_output.exists()
+    assert {"reachable", "degraded"} <= set(unhealthy) and "healthy" not in unhealthy
+    assert_launch_refused()
 
     configure("health")
     healthy = json.loads(run("extension", "check", EXTENSION).stdout)["states"]
@@ -118,6 +135,10 @@ def check_install(root, port, *, with_vllm):
         "kv_role": "kv_both",
     }
     assert dry["environment"]["VLLM_PLUGINS"] == "ascend,pegaflow"
+    custom = json.loads(
+        run("run", "--dry-run", "--", *host, plugins="ascend,user_plugin,ascend").stdout
+    )
+    assert custom["environment"]["VLLM_PLUGINS"] == "ascend,user_plugin,pegaflow"
     run("run", "--", *child)
     plugins, argv = json.loads(child_output.read_text())
     assert plugins == "ascend,pegaflow" and argv == args
@@ -131,6 +152,7 @@ def check_install(root, port, *, with_vllm):
     if with_vllm:
         run("run", "--", *host_probe)
         observations["enabled_vllm"] = json.loads(host_result.read_text())
+        assert observations["enabled_vllm"]["registered"] is True
         assert (
             observations["enabled_vllm"]["resolved"]
             == "pegaflow.connector.PegaKVConnector"
@@ -140,10 +162,18 @@ def check_install(root, port, *, with_vllm):
     assert json.loads(run("run", "--dry-run", "--", *host).stdout)["command"] == host
     run("run", "--", *child)
     assert json.loads(child_output.read_text()) == ["ascend", []]
+    run("run", "--", *child, plugins=None)
+    assert json.loads(child_output.read_text()) == [None, []]
     if with_vllm:
         run("run", "--", *host_probe)
         observations["disabled_vllm"] = json.loads(host_result.read_text())
+        assert observations["disabled_vllm"]["registered"] is False
         assert observations["disabled_vllm"]["resolved"] is None
+        host_result.unlink()
+        run("run", "--", *host_probe, plugins=None)
+        observations["default_vllm_after_disable"] = json.loads(host_result.read_text())
+        assert observations["default_vllm_after_disable"]["registered"] is True
+        assert observations["default_vllm_after_disable"]["resolved"] is None
     run("extension", "forget", EXTENSION)
     print(
         json.dumps(
@@ -159,6 +189,8 @@ def check_install(root, port, *, with_vllm):
                 "enabled_child_connector": connector["kv_connector"],
                 "disabled_child_plugins": "ascend",
                 "disabled_child_extra_args": [],
+                "unreachable_service": "launch refused",
+                "disabled_without_allowlist": {"plugins": None, "extra_args": []},
                 **observations,
             },
             indent=2,

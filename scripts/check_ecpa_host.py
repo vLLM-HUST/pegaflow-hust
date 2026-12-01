@@ -17,25 +17,26 @@ def main():
     parser.add_argument("--kv-transfer-config")
     args = parser.parse_args()
     load_general_plugins()
+    try:
+        registered = KVConnectorFactory.get_connector_class_by_name("PegaKVConnector")
+    except ValueError as error:
+        if "not registered" not in str(error):
+            raise
+        registered = None
     resolved = None
-    if args.kv_transfer_config is None:
-        try:
-            KVConnectorFactory.get_connector_class_by_name("PegaKVConnector")
-        except ValueError as error:
-            assert "not registered" in str(error)
-        else:
-            raise AssertionError(
-                "PegaKVConnector is still registered in the new disabled process"
-            )
-    else:
+    if args.kv_transfer_config is not None:
         config = KVTransferConfig(**json.loads(args.kv_transfer_config))
         cls = KVConnectorFactory.get_connector_class(config)
-        assert cls is KVConnectorFactory.get_connector_class_by_name("PegaKVConnector")
+        assert cls is registered
         assert issubclass(cls, KVConnectorBase_V1) and not inspect.isabstract(cls)
         resolved = f"{cls.__module__}.{cls.__qualname__}"
     args.result.write_text(
         json.dumps(
-            {"resolved": resolved, "factory": inspect.getfile(KVConnectorFactory)}
+            {
+                "registered": registered is not None,
+                "resolved": resolved,
+                "factory": inspect.getfile(KVConnectorFactory),
+            }
         )
     )
 
