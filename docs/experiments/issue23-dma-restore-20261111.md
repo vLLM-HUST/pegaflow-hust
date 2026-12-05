@@ -108,7 +108,7 @@ python scripts/issue23/dma_restore_tools.py exec \
 
 这是包装示例，服务参数需补齐当前部署的 metaserver、RDMA 与 NUMA 配置。每个原生进程只服务一张 NPU，每次 H2D batch 总量上限 128MiB，中转区约占 256MiB/进程。缓冲区随进程退出释放；初始化和事件失败后的清理还需工程化。
 
-P、D 使用相同且固定的 `pegaflow.model_revision`。如果权重在不同目录，另将 `pegaflow.model_identity` 设为双方相同标识；操作者应确保对应同一份权重。revision、精度和布局等因素继续隔离缓存。
+不同目录中的同一份权重可将 `pegaflow.model_identity` 设为相同标识。共享身份要求使用完整的小写模型提交哈希，或在没有运行时提交哈希时使用由同一份冻结权重计算出的完整 SHA-256。运行时若提供模型提交哈希，有效版本必须与它一致。模型版本、精度和布局继续隔离缓存。
 
 ### 完整会话重放
 

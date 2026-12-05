@@ -1,0 +1,1028 @@
+{
+  "schema": "tailguard.host-and-component-public/v1",
+  "host": {
+    "hns": {
+      "device": "hns_0",
+      "port": 1,
+      "gid_index": 3,
+      "gid_type": "RoCE v2",
+      "gid_scope": "IPv4-mapped"
+    },
+    "package_identity": {
+      "base": "https://repo.openeuler.org/openEuler-22.03-LTS/OS/aarch64/Packages/",
+      "kernel": "5.10.0-60.18.0.50.oe2203.aarch64",
+      "rpms": [
+        {
+          "filename": "rdma-core-35.1-2.oe2203.aarch64.rpm",
+          "bytes": 780385,
+          "sha256": "839583d2225f9e870328821e8ab5bb0e21928180d302b2051dc042d89d8d8805"
+        },
+        {
+          "filename": "rdma-core-devel-35.1-2.oe2203.aarch64.rpm",
+          "bytes": 504333,
+          "sha256": "a132d7beb8a206b2711a6f8c345ea6381385a7a0ca05318f7e42cf9b760767e4"
+        }
+      ]
+    },
+    "provider_ab": {
+      "scope": "同一节点、同一 HCA，保持镜像根、探针二进制与 PKEY 掩码",
+      "arm_packages": {
+        "image50": "50.0-44.oe2403sp3",
+        "os35": "35.1-2.oe2203"
+      },
+      "records": [
+        {
+          "provider_arm": "image50",
+          "hca": "hns_0",
+          "remote_read_requested": 0,
+          "pkey_mask": 1,
+          "init_errno": 95,
+          "init_error": "Operation not supported",
+          "query_errno": 0,
+          "state_after": 0
+        },
+        {
+          "provider_arm": "image50",
+          "hca": "hns_0",
+          "remote_read_requested": 1,
+          "pkey_mask": 1,
+          "init_errno": 95,
+          "init_error": "Operation not supported",
+          "query_errno": 0,
+          "state_after": 0
+        },
+        {
+          "provider_arm": "os35",
+          "hca": "hns_0",
+          "remote_read_requested": 0,
+          "pkey_mask": 1,
+          "init_errno": 0,
+          "init_error": "Success",
+          "query_errno": 0,
+          "state_after": 1
+        },
+        {
+          "provider_arm": "os35",
+          "hca": "hns_0",
+          "remote_read_requested": 1,
+          "pkey_mask": 1,
+          "init_errno": 0,
+          "init_error": "Success",
+          "query_errno": 0,
+          "state_after": 1
+        }
+      ],
+      "original_sha256": "77bad9bf5dcc7b68bf8dafe75bc254ca4573c3731323ce7898a3eb81a895bf5f"
+    },
+    "rc_capability": {
+      "fixture": "hns_0 RoCEv2, port 1, IPv4 GID3 on both, openEuler 22.03 LTS provider 35.1-2",
+      "queried_limits": {
+        "max_qp_wr": 32768,
+        "max_sge": 255,
+        "max_qp_rd_atom": 128,
+        "max_qp_init_rd_atom": 128,
+        "max_res_rd_atom": 0
+      },
+      "qp_create": [
+        {
+          "send_wr": 2,
+          "recv_wr": 1,
+          "send_sge": 1,
+          "recv_sge": 0,
+          "create_errno": 22,
+          "returned_send_wr": 2,
+          "returned_recv_wr": 1,
+          "returned_recv_sge": 0
+        },
+        {
+          "send_wr": 2,
+          "recv_wr": 1,
+          "send_sge": 1,
+          "recv_sge": 1,
+          "create_errno": 0,
+          "returned_send_wr": 64,
+          "returned_recv_wr": 64,
+          "returned_recv_sge": 1
+        },
+        {
+          "send_wr": 128,
+          "recv_wr": 1,
+          "send_sge": 1,
+          "recv_sge": 0,
+          "create_errno": 22,
+          "returned_send_wr": 128,
+          "returned_recv_wr": 1,
+          "returned_recv_sge": 0
+        },
+        {
+          "send_wr": 128,
+          "recv_wr": 1,
+          "send_sge": 1,
+          "recv_sge": 1,
+          "create_errno": 0,
+          "returned_send_wr": 128,
+          "returned_recv_wr": 64,
+          "returned_recv_sge": 1
+        }
+      ],
+      "atomic_credit_read": {
+        "server": {
+          "phase": "completed",
+          "role": "server",
+          "hca": "hns_0",
+          "hca_port": 1,
+          "gid_index": 3,
+          "read_bytes": 4096,
+          "fnv1a64": "ee5b397d9e71b5c1",
+          "port_xmit_data_4byte_words_delta": null,
+          "port_rcv_data_4byte_words_delta": null,
+          "max_dest_rd_atomic": 16,
+          "max_rd_atomic": 16,
+          "send_wr": 128,
+          "recv_wr": 64,
+          "recv_sge": 1,
+          "state": "RTS"
+        },
+        "client": {
+          "phase": "completed",
+          "role": "client",
+          "hca": "hns_0",
+          "hca_port": 1,
+          "gid_index": 3,
+          "read_bytes": 4096,
+          "fnv1a64": "ee5b397d9e71b5c1",
+          "port_xmit_data_4byte_words_delta": null,
+          "port_rcv_data_4byte_words_delta": null,
+          "max_dest_rd_atomic": 16,
+          "max_rd_atomic": 16,
+          "send_wr": 128,
+          "recv_wr": 64,
+          "recv_sge": 1,
+          "state": "RTS"
+        }
+      },
+      "original_sha256": {
+        "hns-qp-cap-original.log": "cf4145b4d6373939cda42f70d3d09f129ccb8267b10cc432a1a4a74443c762eb",
+        "hns-qp-credits16-original.json": "c9d6163afd3ae4351b6807d4f6ca854a1868b24fd3750269689368fe1ac3a4ee"
+      }
+    },
+    "cross_node_4KiB_reads": [
+      {
+        "pair": "service pair",
+        "raw_sha256": "61404fc0758ac7a5bfeb24ddedac202a44a1b67204c64f88b3da8c763ed4bf22",
+        "server": {
+          "read_bytes": 4096,
+          "fnv1a64": "ee5b397d9e71b5c1",
+          "phase": "completed"
+        },
+        "client": {
+          "read_bytes": 4096,
+          "fnv1a64": "ee5b397d9e71b5c1",
+          "phase": "completed"
+        }
+      },
+      {
+        "pair": "alternate pair",
+        "raw_sha256": "348e9f64fd19be78bd721fb8806a932309e983e5b43dfd376dd8ceb27c523a23",
+        "server": {
+          "read_bytes": 4096,
+          "fnv1a64": "ee5b397d9e71b5c1",
+          "phase": "completed"
+        },
+        "client": {
+          "read_bytes": 4096,
+          "fnv1a64": "ee5b397d9e71b5c1",
+          "phase": "completed"
+        }
+      }
+    ],
+    "mlx5_neighbor_observations": {
+      "scope": "`mlx5_2` port1, existing OS IPv6 link-local, GID index3 on both nodes; one scoped IPv6 ping per direction, before and after interface counter readbacks",
+      "limits": "Counters are interface-level deltas, not frame captures. This checks endpoint visibility and cannot localize a switch, VLAN configuration or physical component. This neighbor test is independent of the native RoCEv1 RDMA failure.",
+      "directions": [
+        {
+          "ipv6_ping_exit": 1,
+          "source_counter_delta": {
+            "Icmp6InEchos": 0,
+            "Icmp6InEchoReplies": 0,
+            "Icmp6InNeighborSolicits": 0,
+            "Icmp6InNeighborAdvertisements": 0,
+            "Icmp6OutEchos": 3,
+            "Icmp6OutEchoReplies": 0,
+            "Icmp6OutNeighborSolicits": 3,
+            "Icmp6OutNeighborAdvertisements": 0
+          },
+          "target_counter_delta": {
+            "Icmp6InEchos": 0,
+            "Icmp6InEchoReplies": 0,
+            "Icmp6InNeighborSolicits": 0,
+            "Icmp6InNeighborAdvertisements": 0,
+            "Icmp6OutEchos": 0,
+            "Icmp6OutEchoReplies": 0,
+            "Icmp6OutNeighborSolicits": 0,
+            "Icmp6OutNeighborAdvertisements": 0
+          }
+        },
+        {
+          "ipv6_ping_exit": 1,
+          "source_counter_delta": {
+            "Icmp6InEchos": 0,
+            "Icmp6InEchoReplies": 0,
+            "Icmp6InNeighborSolicits": 0,
+            "Icmp6InNeighborAdvertisements": 0,
+            "Icmp6OutEchos": 3,
+            "Icmp6OutEchoReplies": 0,
+            "Icmp6OutNeighborSolicits": 3,
+            "Icmp6OutNeighborAdvertisements": 0
+          },
+          "target_counter_delta": {
+            "Icmp6InEchos": 0,
+            "Icmp6InEchoReplies": 0,
+            "Icmp6InNeighborSolicits": 0,
+            "Icmp6InNeighborAdvertisements": 0,
+            "Icmp6OutEchos": 0,
+            "Icmp6OutEchoReplies": 0,
+            "Icmp6OutNeighborSolicits": 0,
+            "Icmp6OutNeighborAdvertisements": 0
+          }
+        }
+      ]
+    }
+  },
+  "component": {
+    "scope": {
+      "accelerator": "Ascend 910B2",
+      "pilot": "1P-1D component transport with per-rank NPU installation and consumption; TP2 refers to KV handoff ranks",
+      "model": "Qwen2.5-7B-Instruct BF16",
+      "fixed_fixture": "128-token KV fixture, 56 K/V tensors split over two ranks",
+      "fixture_sha256": "9c215e0cc113e05fc7022442fe3774d89f71faa05150d36357093a9c67611e93",
+      "oracle": "Rejoined rank shards and checked four greedy continuation tokens against the same model on one NPU, twice",
+      "hca": "hns_0",
+      "port": 1,
+      "gid_indexes": [
+        3,
+        3
+      ],
+      "gid_type": "IPv4-mapped RoCEv2",
+      "provider": "rdma-core 35.1-2.oe2203",
+      "base_commit": "2e4cd2e9a244f7aefd732a442f9662a2acc88049",
+      "native_binary_sha256": "94ec3f12d0e808f464f0e6aaca7fc85abc8181094f5bb9842c5ef1151e38c4eb",
+      "compatibility_patch_sha256": "bb15434ad0a609f1caf6f076f0785dd547a55d0016380f4bf0e7a06b49c58710",
+      "output_timing_scope": "Local D host timestamps, through the all-rank barrier or verified NPU consumption; online TTFT/TPOT absent."
+    },
+    "verification": {
+      "matched_background_observations": 6,
+      "both_rank_hasher_passed_requests": 24,
+      "correct_rank_shards": 48,
+      "same_clock_decode_overlap_requests": 12,
+      "foreground_query_fully_in_background_window": 12,
+      "per_cell": {
+        "b0d0": {
+          "requests": 6,
+          "verified_bytes": 44040192,
+          "engine_fetch_ms": {
+            "median": 7.055,
+            "min": 6.98,
+            "max": 13.01
+          },
+          "query_to_rank_barrier_ms": {
+            "median": 11.270472,
+            "min": 10.924469,
+            "max": 19.734586
+          },
+          "query_to_NPU_consumption_ms": {
+            "median": 18.060759,
+            "min": 17.039239,
+            "max": 29.16483
+          }
+        },
+        "b0d1": {
+          "requests": 6,
+          "verified_bytes": 44040192,
+          "engine_fetch_ms": {
+            "median": 7.07,
+            "min": 6.97,
+            "max": 13.25
+          },
+          "query_to_rank_barrier_ms": {
+            "median": 11.752651499999999,
+            "min": 10.902268,
+            "max": 20.625055
+          },
+          "query_to_NPU_consumption_ms": {
+            "median": 21.814231499999998,
+            "min": 20.900238,
+            "max": 33.25556
+          }
+        },
+        "b1d0": {
+          "requests": 6,
+          "verified_bytes": 44040192,
+          "engine_fetch_ms": {
+            "median": 7.27,
+            "min": 7.09,
+            "max": 7.47
+          },
+          "query_to_rank_barrier_ms": {
+            "median": 11.4610585,
+            "min": 10.812148,
+            "max": 12.283102
+          },
+          "query_to_NPU_consumption_ms": {
+            "median": 20.67316,
+            "min": 17.368892,
+            "max": 25.605084
+          }
+        },
+        "b1d1": {
+          "requests": 6,
+          "verified_bytes": 44040192,
+          "engine_fetch_ms": {
+            "median": 7.27,
+            "min": 7.14,
+            "max": 15.12
+          },
+          "query_to_rank_barrier_ms": {
+            "median": 12.009224,
+            "min": 11.04215,
+            "max": 23.15278
+          },
+          "query_to_NPU_consumption_ms": {
+            "median": 22.7403555,
+            "min": 19.992388,
+            "max": 32.835806
+          }
+        }
+      }
+    },
+    "control_tp1": [
+      {
+        "case_id": "hns-sge-tp1-handoff-0",
+        "restored_bytes": 2097152,
+        "engine_fetch_ms": 8.07,
+        "descriptors": 4,
+        "rank_ready_ms": 13.785047,
+        "last_rank": 0,
+        "ranks": [
+          {
+            "rank": 0,
+            "restore_bytes": 2097152,
+            "correct_shard": true
+          }
+        ]
+      },
+      {
+        "case_id": "hns-sge-tp1-handoff-1",
+        "restored_bytes": 2097152,
+        "engine_fetch_ms": 2.55,
+        "descriptors": 4,
+        "rank_ready_ms": 6.338483,
+        "last_rank": 0,
+        "ranks": [
+          {
+            "rank": 0,
+            "restore_bytes": 2097152,
+            "correct_shard": true
+          }
+        ]
+      }
+    ],
+    "control_tp2": [
+      {
+        "case_id": "hns-qwen-greedy-a-handoff-0",
+        "restored_bytes": 7340032,
+        "engine_fetch_ms": 19.74,
+        "descriptors": 112,
+        "rank_ready_ms": 27.106639,
+        "last_rank": 1,
+        "ranks": [
+          {
+            "rank": 0,
+            "restore_bytes": 3670016,
+            "correct_shard": true,
+            "sha256_concatenated_digest_hex_strings": "8ec6ab6b9a485fc50f3636804b9345ec48a027fb21581868e1c2fffab2c6f25d"
+          },
+          {
+            "rank": 1,
+            "restore_bytes": 3670016,
+            "correct_shard": true,
+            "sha256_concatenated_digest_hex_strings": "e1e620027f90583bb39958a94b5cee4d67d31ee029373d96dc9968e9604e67fe"
+          }
+        ],
+        "greedy_match": true,
+        "verified_greedy_tokens": 4
+      },
+      {
+        "case_id": "hns-qwen-greedy-a-handoff-1",
+        "restored_bytes": 7340032,
+        "engine_fetch_ms": 7.48,
+        "descriptors": 112,
+        "rank_ready_ms": 12.641126,
+        "last_rank": 1,
+        "ranks": [
+          {
+            "rank": 0,
+            "restore_bytes": 3670016,
+            "correct_shard": true,
+            "sha256_concatenated_digest_hex_strings": "8ec6ab6b9a485fc50f3636804b9345ec48a027fb21581868e1c2fffab2c6f25d"
+          },
+          {
+            "rank": 1,
+            "restore_bytes": 3670016,
+            "correct_shard": true,
+            "sha256_concatenated_digest_hex_strings": "e1e620027f90583bb39958a94b5cee4d67d31ee029373d96dc9968e9604e67fe"
+          }
+        ],
+        "greedy_match": true,
+        "verified_greedy_tokens": 4
+      }
+    ],
+    "blocks": [
+      {
+        "lifecycle": "hns-2x2b",
+        "order": [
+          "b0d0",
+          "b0d1",
+          "b1d1",
+          "b1d0"
+        ],
+        "cells": {
+          "b0d0": [
+            {
+              "case_id": "hns-2x2b-handoff-0",
+              "restored_bytes": 7340032,
+              "engine_fetch_ms": 13.01,
+              "descriptors": 112,
+              "rank_ready_ms": 19.734586,
+              "last_rank": 1,
+              "ranks": [
+                {
+                  "rank": 0,
+                  "restore_bytes": 3670016,
+                  "correct_shard": true,
+                  "sha256_concatenated_digest_hex_strings": "8ec6ab6b9a485fc50f3636804b9345ec48a027fb21581868e1c2fffab2c6f25d"
+                },
+                {
+                  "rank": 1,
+                  "restore_bytes": 3670016,
+                  "correct_shard": true,
+                  "sha256_concatenated_digest_hex_strings": "e1e620027f90583bb39958a94b5cee4d67d31ee029373d96dc9968e9604e67fe"
+                }
+              ]
+            },
+            {
+              "case_id": "hns-2x2b-handoff-1",
+              "restored_bytes": 7340032,
+              "engine_fetch_ms": 7.01,
+              "descriptors": 112,
+              "rank_ready_ms": 11.428283,
+              "last_rank": 1,
+              "ranks": [
+                {
+                  "rank": 0,
+                  "restore_bytes": 3670016,
+                  "correct_shard": true,
+                  "sha256_concatenated_digest_hex_strings": "8ec6ab6b9a485fc50f3636804b9345ec48a027fb21581868e1c2fffab2c6f25d"
+                },
+                {
+                  "rank": 1,
+                  "restore_bytes": 3670016,
+                  "correct_shard": true,
+                  "sha256_concatenated_digest_hex_strings": "e1e620027f90583bb39958a94b5cee4d67d31ee029373d96dc9968e9604e67fe"
+                }
+              ]
+            }
+          ],
+          "b0d1": [
+            {
+              "case_id": "hns-2x2b-handoff-2",
+              "restored_bytes": 7340032,
+              "engine_fetch_ms": 7.11,
+              "descriptors": 112,
+              "rank_ready_ms": 12.305702,
+              "last_rank": 1,
+              "ranks": [
+                {
+                  "rank": 0,
+                  "restore_bytes": 3670016,
+                  "correct_shard": true,
+                  "sha256_concatenated_digest_hex_strings": "8ec6ab6b9a485fc50f3636804b9345ec48a027fb21581868e1c2fffab2c6f25d"
+                },
+                {
+                  "rank": 1,
+                  "restore_bytes": 3670016,
+                  "correct_shard": true,
+                  "sha256_concatenated_digest_hex_strings": "e1e620027f90583bb39958a94b5cee4d67d31ee029373d96dc9968e9604e67fe"
+                }
+              ]
+            },
+            {
+              "case_id": "hns-2x2b-handoff-3",
+              "restored_bytes": 7340032,
+              "engine_fetch_ms": 6.97,
+              "descriptors": 112,
+              "rank_ready_ms": 11.698736,
+              "last_rank": 1,
+              "ranks": [
+                {
+                  "rank": 0,
+                  "restore_bytes": 3670016,
+                  "correct_shard": true,
+                  "sha256_concatenated_digest_hex_strings": "8ec6ab6b9a485fc50f3636804b9345ec48a027fb21581868e1c2fffab2c6f25d"
+                },
+                {
+                  "rank": 1,
+                  "restore_bytes": 3670016,
+                  "correct_shard": true,
+                  "sha256_concatenated_digest_hex_strings": "e1e620027f90583bb39958a94b5cee4d67d31ee029373d96dc9968e9604e67fe"
+                }
+              ]
+            }
+          ],
+          "b1d1": [
+            {
+              "case_id": "hns-2x2b-handoff-6",
+              "restored_bytes": 7340032,
+              "engine_fetch_ms": 7.28,
+              "descriptors": 112,
+              "rank_ready_ms": 11.633116,
+              "last_rank": 1,
+              "ranks": [
+                {
+                  "rank": 0,
+                  "restore_bytes": 3670016,
+                  "correct_shard": true,
+                  "sha256_concatenated_digest_hex_strings": "8ec6ab6b9a485fc50f3636804b9345ec48a027fb21581868e1c2fffab2c6f25d"
+                },
+                {
+                  "rank": 1,
+                  "restore_bytes": 3670016,
+                  "correct_shard": true,
+                  "sha256_concatenated_digest_hex_strings": "e1e620027f90583bb39958a94b5cee4d67d31ee029373d96dc9968e9604e67fe"
+                }
+              ]
+            },
+            {
+              "case_id": "hns-2x2b-handoff-7",
+              "restored_bytes": 7340032,
+              "engine_fetch_ms": 7.19,
+              "descriptors": 112,
+              "rank_ready_ms": 11.427033,
+              "last_rank": 1,
+              "ranks": [
+                {
+                  "rank": 0,
+                  "restore_bytes": 3670016,
+                  "correct_shard": true,
+                  "sha256_concatenated_digest_hex_strings": "8ec6ab6b9a485fc50f3636804b9345ec48a027fb21581868e1c2fffab2c6f25d"
+                },
+                {
+                  "rank": 1,
+                  "restore_bytes": 3670016,
+                  "correct_shard": true,
+                  "sha256_concatenated_digest_hex_strings": "e1e620027f90583bb39958a94b5cee4d67d31ee029373d96dc9968e9604e67fe"
+                }
+              ]
+            }
+          ],
+          "b1d0": [
+            {
+              "case_id": "hns-2x2b-handoff-4",
+              "restored_bytes": 7340032,
+              "engine_fetch_ms": 7.47,
+              "descriptors": 112,
+              "rank_ready_ms": 12.283102,
+              "last_rank": 1,
+              "ranks": [
+                {
+                  "rank": 0,
+                  "restore_bytes": 3670016,
+                  "correct_shard": true,
+                  "sha256_concatenated_digest_hex_strings": "8ec6ab6b9a485fc50f3636804b9345ec48a027fb21581868e1c2fffab2c6f25d"
+                },
+                {
+                  "rank": 1,
+                  "restore_bytes": 3670016,
+                  "correct_shard": true,
+                  "sha256_concatenated_digest_hex_strings": "e1e620027f90583bb39958a94b5cee4d67d31ee029373d96dc9968e9604e67fe"
+                }
+              ]
+            },
+            {
+              "case_id": "hns-2x2b-handoff-5",
+              "restored_bytes": 7340032,
+              "engine_fetch_ms": 7.22,
+              "descriptors": 112,
+              "rank_ready_ms": 10.846388,
+              "last_rank": 1,
+              "ranks": [
+                {
+                  "rank": 0,
+                  "restore_bytes": 3670016,
+                  "correct_shard": true,
+                  "sha256_concatenated_digest_hex_strings": "8ec6ab6b9a485fc50f3636804b9345ec48a027fb21581868e1c2fffab2c6f25d"
+                },
+                {
+                  "rank": 1,
+                  "restore_bytes": 3670016,
+                  "correct_shard": true,
+                  "sha256_concatenated_digest_hex_strings": "e1e620027f90583bb39958a94b5cee4d67d31ee029373d96dc9968e9604e67fe"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "lifecycle": "hns-2x2c",
+        "order": [
+          "b1d1",
+          "b1d0",
+          "b0d0",
+          "b0d1"
+        ],
+        "cells": {
+          "b1d1": [
+            {
+              "case_id": "hns-2x2c-handoff-6",
+              "restored_bytes": 7340032,
+              "engine_fetch_ms": 15.12,
+              "descriptors": 112,
+              "rank_ready_ms": 23.15278,
+              "last_rank": 1,
+              "ranks": [
+                {
+                  "rank": 0,
+                  "restore_bytes": 3670016,
+                  "correct_shard": true,
+                  "sha256_concatenated_digest_hex_strings": "8ec6ab6b9a485fc50f3636804b9345ec48a027fb21581868e1c2fffab2c6f25d"
+                },
+                {
+                  "rank": 1,
+                  "restore_bytes": 3670016,
+                  "correct_shard": true,
+                  "sha256_concatenated_digest_hex_strings": "e1e620027f90583bb39958a94b5cee4d67d31ee029373d96dc9968e9604e67fe"
+                }
+              ]
+            },
+            {
+              "case_id": "hns-2x2c-handoff-7",
+              "restored_bytes": 7340032,
+              "engine_fetch_ms": 7.26,
+              "descriptors": 112,
+              "rank_ready_ms": 13.478793,
+              "last_rank": 1,
+              "ranks": [
+                {
+                  "rank": 0,
+                  "restore_bytes": 3670016,
+                  "correct_shard": true,
+                  "sha256_concatenated_digest_hex_strings": "8ec6ab6b9a485fc50f3636804b9345ec48a027fb21581868e1c2fffab2c6f25d"
+                },
+                {
+                  "rank": 1,
+                  "restore_bytes": 3670016,
+                  "correct_shard": true,
+                  "sha256_concatenated_digest_hex_strings": "e1e620027f90583bb39958a94b5cee4d67d31ee029373d96dc9968e9604e67fe"
+                }
+              ]
+            }
+          ],
+          "b1d0": [
+            {
+              "case_id": "hns-2x2c-handoff-4",
+              "restored_bytes": 7340032,
+              "engine_fetch_ms": 7.34,
+              "descriptors": 112,
+              "rank_ready_ms": 11.972139,
+              "last_rank": 1,
+              "ranks": [
+                {
+                  "rank": 0,
+                  "restore_bytes": 3670016,
+                  "correct_shard": true,
+                  "sha256_concatenated_digest_hex_strings": "8ec6ab6b9a485fc50f3636804b9345ec48a027fb21581868e1c2fffab2c6f25d"
+                },
+                {
+                  "rank": 1,
+                  "restore_bytes": 3670016,
+                  "correct_shard": true,
+                  "sha256_concatenated_digest_hex_strings": "e1e620027f90583bb39958a94b5cee4d67d31ee029373d96dc9968e9604e67fe"
+                }
+              ]
+            },
+            {
+              "case_id": "hns-2x2c-handoff-5",
+              "restored_bytes": 7340032,
+              "engine_fetch_ms": 7.32,
+              "descriptors": 112,
+              "rank_ready_ms": 11.681446,
+              "last_rank": 1,
+              "ranks": [
+                {
+                  "rank": 0,
+                  "restore_bytes": 3670016,
+                  "correct_shard": true,
+                  "sha256_concatenated_digest_hex_strings": "8ec6ab6b9a485fc50f3636804b9345ec48a027fb21581868e1c2fffab2c6f25d"
+                },
+                {
+                  "rank": 1,
+                  "restore_bytes": 3670016,
+                  "correct_shard": true,
+                  "sha256_concatenated_digest_hex_strings": "e1e620027f90583bb39958a94b5cee4d67d31ee029373d96dc9968e9604e67fe"
+                }
+              ]
+            }
+          ],
+          "b0d0": [
+            {
+              "case_id": "hns-2x2c-handoff-0",
+              "restored_bytes": 7340032,
+              "engine_fetch_ms": 7.19,
+              "descriptors": 112,
+              "rank_ready_ms": 11.439283,
+              "last_rank": 1,
+              "ranks": [
+                {
+                  "rank": 0,
+                  "restore_bytes": 3670016,
+                  "correct_shard": true,
+                  "sha256_concatenated_digest_hex_strings": "8ec6ab6b9a485fc50f3636804b9345ec48a027fb21581868e1c2fffab2c6f25d"
+                },
+                {
+                  "rank": 1,
+                  "restore_bytes": 3670016,
+                  "correct_shard": true,
+                  "sha256_concatenated_digest_hex_strings": "e1e620027f90583bb39958a94b5cee4d67d31ee029373d96dc9968e9604e67fe"
+                }
+              ]
+            },
+            {
+              "case_id": "hns-2x2c-handoff-1",
+              "restored_bytes": 7340032,
+              "engine_fetch_ms": 7.1,
+              "descriptors": 112,
+              "rank_ready_ms": 10.962208,
+              "last_rank": 1,
+              "ranks": [
+                {
+                  "rank": 0,
+                  "restore_bytes": 3670016,
+                  "correct_shard": true,
+                  "sha256_concatenated_digest_hex_strings": "8ec6ab6b9a485fc50f3636804b9345ec48a027fb21581868e1c2fffab2c6f25d"
+                },
+                {
+                  "rank": 1,
+                  "restore_bytes": 3670016,
+                  "correct_shard": true,
+                  "sha256_concatenated_digest_hex_strings": "e1e620027f90583bb39958a94b5cee4d67d31ee029373d96dc9968e9604e67fe"
+                }
+              ]
+            }
+          ],
+          "b0d1": [
+            {
+              "case_id": "hns-2x2c-handoff-2",
+              "restored_bytes": 7340032,
+              "engine_fetch_ms": 6.99,
+              "descriptors": 112,
+              "rank_ready_ms": 11.714566,
+              "last_rank": 1,
+              "ranks": [
+                {
+                  "rank": 0,
+                  "restore_bytes": 3670016,
+                  "correct_shard": true,
+                  "sha256_concatenated_digest_hex_strings": "8ec6ab6b9a485fc50f3636804b9345ec48a027fb21581868e1c2fffab2c6f25d"
+                },
+                {
+                  "rank": 1,
+                  "restore_bytes": 3670016,
+                  "correct_shard": true,
+                  "sha256_concatenated_digest_hex_strings": "e1e620027f90583bb39958a94b5cee4d67d31ee029373d96dc9968e9604e67fe"
+                }
+              ]
+            },
+            {
+              "case_id": "hns-2x2c-handoff-3",
+              "restored_bytes": 7340032,
+              "engine_fetch_ms": 7.1,
+              "descriptors": 112,
+              "rank_ready_ms": 10.902268,
+              "last_rank": 1,
+              "ranks": [
+                {
+                  "rank": 0,
+                  "restore_bytes": 3670016,
+                  "correct_shard": true,
+                  "sha256_concatenated_digest_hex_strings": "8ec6ab6b9a485fc50f3636804b9345ec48a027fb21581868e1c2fffab2c6f25d"
+                },
+                {
+                  "rank": 1,
+                  "restore_bytes": 3670016,
+                  "correct_shard": true,
+                  "sha256_concatenated_digest_hex_strings": "e1e620027f90583bb39958a94b5cee4d67d31ee029373d96dc9968e9604e67fe"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "lifecycle": "hns-2x2d",
+        "order": [
+          "b0d1",
+          "b0d0",
+          "b1d0",
+          "b1d1"
+        ],
+        "cells": {
+          "b0d1": [
+            {
+              "case_id": "hns-2x2d-handoff-2",
+              "restored_bytes": 7340032,
+              "engine_fetch_ms": 13.25,
+              "descriptors": 112,
+              "rank_ready_ms": 20.625055,
+              "last_rank": 1,
+              "ranks": [
+                {
+                  "rank": 0,
+                  "restore_bytes": 3670016,
+                  "correct_shard": true,
+                  "sha256_concatenated_digest_hex_strings": "8ec6ab6b9a485fc50f3636804b9345ec48a027fb21581868e1c2fffab2c6f25d"
+                },
+                {
+                  "rank": 1,
+                  "restore_bytes": 3670016,
+                  "correct_shard": true,
+                  "sha256_concatenated_digest_hex_strings": "e1e620027f90583bb39958a94b5cee4d67d31ee029373d96dc9968e9604e67fe"
+                }
+              ]
+            },
+            {
+              "case_id": "hns-2x2d-handoff-3",
+              "restored_bytes": 7340032,
+              "engine_fetch_ms": 7.04,
+              "descriptors": 112,
+              "rank_ready_ms": 11.790737,
+              "last_rank": 1,
+              "ranks": [
+                {
+                  "rank": 0,
+                  "restore_bytes": 3670016,
+                  "correct_shard": true,
+                  "sha256_concatenated_digest_hex_strings": "8ec6ab6b9a485fc50f3636804b9345ec48a027fb21581868e1c2fffab2c6f25d"
+                },
+                {
+                  "rank": 1,
+                  "restore_bytes": 3670016,
+                  "correct_shard": true,
+                  "sha256_concatenated_digest_hex_strings": "e1e620027f90583bb39958a94b5cee4d67d31ee029373d96dc9968e9604e67fe"
+                }
+              ]
+            }
+          ],
+          "b0d0": [
+            {
+              "case_id": "hns-2x2d-handoff-0",
+              "restored_bytes": 7340032,
+              "engine_fetch_ms": 6.98,
+              "descriptors": 112,
+              "rank_ready_ms": 10.924469,
+              "last_rank": 1,
+              "ranks": [
+                {
+                  "rank": 0,
+                  "restore_bytes": 3670016,
+                  "correct_shard": true,
+                  "sha256_concatenated_digest_hex_strings": "8ec6ab6b9a485fc50f3636804b9345ec48a027fb21581868e1c2fffab2c6f25d"
+                },
+                {
+                  "rank": 1,
+                  "restore_bytes": 3670016,
+                  "correct_shard": true,
+                  "sha256_concatenated_digest_hex_strings": "e1e620027f90583bb39958a94b5cee4d67d31ee029373d96dc9968e9604e67fe"
+                }
+              ]
+            },
+            {
+              "case_id": "hns-2x2d-handoff-1",
+              "restored_bytes": 7340032,
+              "engine_fetch_ms": 6.99,
+              "descriptors": 112,
+              "rank_ready_ms": 11.112661,
+              "last_rank": 0,
+              "ranks": [
+                {
+                  "rank": 0,
+                  "restore_bytes": 3670016,
+                  "correct_shard": true,
+                  "sha256_concatenated_digest_hex_strings": "8ec6ab6b9a485fc50f3636804b9345ec48a027fb21581868e1c2fffab2c6f25d"
+                },
+                {
+                  "rank": 1,
+                  "restore_bytes": 3670016,
+                  "correct_shard": true,
+                  "sha256_concatenated_digest_hex_strings": "e1e620027f90583bb39958a94b5cee4d67d31ee029373d96dc9968e9604e67fe"
+                }
+              ]
+            }
+          ],
+          "b1d0": [
+            {
+              "case_id": "hns-2x2d-handoff-4",
+              "restored_bytes": 7340032,
+              "engine_fetch_ms": 7.09,
+              "descriptors": 112,
+              "rank_ready_ms": 11.240671,
+              "last_rank": 0,
+              "ranks": [
+                {
+                  "rank": 0,
+                  "restore_bytes": 3670016,
+                  "correct_shard": true,
+                  "sha256_concatenated_digest_hex_strings": "8ec6ab6b9a485fc50f3636804b9345ec48a027fb21581868e1c2fffab2c6f25d"
+                },
+                {
+                  "rank": 1,
+                  "restore_bytes": 3670016,
+                  "correct_shard": true,
+                  "sha256_concatenated_digest_hex_strings": "e1e620027f90583bb39958a94b5cee4d67d31ee029373d96dc9968e9604e67fe"
+                }
+              ]
+            },
+            {
+              "case_id": "hns-2x2d-handoff-5",
+              "restored_bytes": 7340032,
+              "engine_fetch_ms": 7.12,
+              "descriptors": 112,
+              "rank_ready_ms": 10.812148,
+              "last_rank": 1,
+              "ranks": [
+                {
+                  "rank": 0,
+                  "restore_bytes": 3670016,
+                  "correct_shard": true,
+                  "sha256_concatenated_digest_hex_strings": "8ec6ab6b9a485fc50f3636804b9345ec48a027fb21581868e1c2fffab2c6f25d"
+                },
+                {
+                  "rank": 1,
+                  "restore_bytes": 3670016,
+                  "correct_shard": true,
+                  "sha256_concatenated_digest_hex_strings": "e1e620027f90583bb39958a94b5cee4d67d31ee029373d96dc9968e9604e67fe"
+                }
+              ]
+            }
+          ],
+          "b1d1": [
+            {
+              "case_id": "hns-2x2d-handoff-6",
+              "restored_bytes": 7340032,
+              "engine_fetch_ms": 7.5,
+              "descriptors": 112,
+              "rank_ready_ms": 12.385332,
+              "last_rank": 0,
+              "ranks": [
+                {
+                  "rank": 0,
+                  "restore_bytes": 3670016,
+                  "correct_shard": true,
+                  "sha256_concatenated_digest_hex_strings": "8ec6ab6b9a485fc50f3636804b9345ec48a027fb21581868e1c2fffab2c6f25d"
+                },
+                {
+                  "rank": 1,
+                  "restore_bytes": 3670016,
+                  "correct_shard": true,
+                  "sha256_concatenated_digest_hex_strings": "e1e620027f90583bb39958a94b5cee4d67d31ee029373d96dc9968e9604e67fe"
+                }
+              ]
+            },
+            {
+              "case_id": "hns-2x2d-handoff-7",
+              "restored_bytes": 7340032,
+              "engine_fetch_ms": 7.14,
+              "descriptors": 112,
+              "rank_ready_ms": 11.04215,
+              "last_rank": 1,
+              "ranks": [
+                {
+                  "rank": 0,
+                  "restore_bytes": 3670016,
+                  "correct_shard": true,
+                  "sha256_concatenated_digest_hex_strings": "8ec6ab6b9a485fc50f3636804b9345ec48a027fb21581868e1c2fffab2c6f25d"
+                },
+                {
+                  "rank": 1,
+                  "restore_bytes": 3670016,
+                  "correct_shard": true,
+                  "sha256_concatenated_digest_hex_strings": "e1e620027f90583bb39958a94b5cee4d67d31ee029373d96dc9968e9604e67fe"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

@@ -4,6 +4,7 @@ Shared types and helpers for the PegaFlow vLLM connector.
 
 import hashlib
 import os
+import re
 import uuid
 from dataclasses import dataclass, field
 from enum import Enum
@@ -655,8 +656,15 @@ def resolve_model_identity(vllm_config) -> str:
         return vllm_config.model_config.model
     if not isinstance(alias, str) or not alias.strip():
         raise ValueError("pegaflow.model_identity must be a nonempty string")
-    if resolve_model_revision(vllm_config) is None:
-        raise ValueError("Explicit model identity requires an immutable model revision")
+    revision = resolve_model_revision(vllm_config)
+    if revision is None or re.fullmatch(r"(?:[0-9a-f]{40}|[0-9a-f]{64})", revision) is None:
+        raise ValueError(
+            "Explicit model identity requires a full model commit hash or SHA-256 digest"
+        )
+    hf_config = getattr(vllm_config.model_config, "hf_config", None)
+    loaded_commit = getattr(hf_config, "_commit_hash", None)
+    if loaded_commit is not None and revision != loaded_commit:
+        raise ValueError("Explicit model revision does not match the loaded model commit")
     return alias.strip()
 
 

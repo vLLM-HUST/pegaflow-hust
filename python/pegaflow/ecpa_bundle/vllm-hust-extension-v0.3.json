@@ -1,5 +1,5 @@
 {
-  "schema_version": "0.3-experimental",
+  "schema_version": "0.3",
   "extension_id": "org.vllm-hust.pegaflow",
   "extension_version": "0.23.4",
   "kind": "kv_service_adapter",
