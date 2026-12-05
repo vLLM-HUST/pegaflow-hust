@@ -4,6 +4,7 @@ Shared types and helpers for the PegaFlow vLLM connector.
 
 import hashlib
 import os
+import re
 import uuid
 from dataclasses import dataclass, field
 from enum import Enum
@@ -647,6 +648,26 @@ def resolve_instance_id(vllm_config, dp_rank_suffix: bool = True) -> str:
     return instance_id
 
 
+def resolve_model_identity(vllm_config) -> str:
+    # Resolve an explicit identity for byte-identical staged model files.
+    extra = getattr(vllm_config, "kv_transfer_config", None)
+    alias = extra.get_from_extra_config("pegaflow.model_identity", None) if extra else None
+    if alias is None:
+        return vllm_config.model_config.model
+    if not isinstance(alias, str) or not alias.strip():
+        raise ValueError("pegaflow.model_identity must be a nonempty string")
+    revision = resolve_model_revision(vllm_config)
+    if revision is None or re.fullmatch(r"(?:[0-9a-f]{40}|[0-9a-f]{64})", revision) is None:
+        raise ValueError(
+            "Explicit model identity requires a full model commit hash or SHA-256 digest"
+        )
+    hf_config = getattr(vllm_config.model_config, "hf_config", None)
+    loaded_commit = getattr(hf_config, "_commit_hash", None)
+    if loaded_commit is not None and revision != loaded_commit:
+        raise ValueError("Explicit model revision does not match the loaded model commit")
+    return alias.strip()
+
+
 def derive_namespace(
     vllm_config,
     tp_size: int,
@@ -677,7 +698,7 @@ def derive_namespace(
     additional_config = getattr(vllm_config, "additional_config", None) or {}
 
     factors = {
-        "model": model_config.model,
+        "model": resolve_model_identity(vllm_config),
         "model_revision": resolve_model_revision(vllm_config),
         "block_size": getattr(cache_config, "block_size", None),
         "dtype": str(model_config.dtype),
